@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colder Pub · Sarzedo-MG</title>
+  <meta name="description" content="Colder Pub em Sarzedo-MG: chopp gelado, música ao vivo e um cardápio de dar água na boca. Reserve sua mesa ou seu aniversário pelo WhatsApp.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#111113">
+  <meta property="og:title" content="Colder Pub · Sarzedo-MG">
+  <meta property="og:description" content="Uma boa cerveja, uma boa música e um cardápio de dar água na boca.">
+  <meta property="og:image" content="img/stock/hero-torneiras.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@600;800&family=JetBrains+Mono&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav" id="topo">
+    <a class="logo" href="#topo" aria-label="Colder Pub Sarzedo, voltar ao início">
+      <span class="logo__colder">COLDER</span><span class="logo__pub">pub</span>
+    </a>
+    <nav class="nav__pill" aria-label="Principal">
+      <a href="#casa">A casa</a>
+      <a href="#chopp">Chopp</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#musica">Música</a>
+      <a href="#aniversarios">Aniversários</a>
+    </nav>
+    <a class="btn btn--glass js-whats" href="#reserva">Reservar</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__bg" src="img/stock/hero-torneiras.jpg" alt="" fetchpriority="high">
+      <div class="hero__fog" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="mug" role="img" aria-label="Caneca de chopp gelada em 3D sobre um porta-copos do Colder Pub. Arraste ou use as setas para girar."></canvas>
+
+      <div class="hero__copy">
+        <h1 id="hero-title">Chopp gelado, música boa e mesa cheia</h1>
+        <p>Para quem aprecia uma boa cerveja, uma boa música e um cardápio de dar água na boca. Em Sarzedo.</p>
+        <a class="btn btn--primary js-whats" href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Reservar pelo WhatsApp</a>
+        <div class="hero__proof">
+          <div class="avatars" aria-hidden="true">
+            <img src="img/chopp-costela.jpg" alt="">
+            <img src="img/drink-vermelho.jpg" alt="">
+            <img src="img/pasteis.jpg" alt="">
+          </div>
+          <p><strong>7,7 mil</strong> pessoas acompanham o Colder no Instagram</p>
+        </div>
+      </div>
+
+      <aside class="hero__widgets" aria-label="No Colder">
+        <div class="glass widget">
+          <p class="widget__label">Ao vivo</p>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="widget__value">Música boa no palco</p>
+          <p class="widget__note">Confira a agenda no Instagram</p>
+        </div>
+        <a class="glass widget widget--link js-whats" data-msg="Olá! Quero reservar meu aniversário no Colder Pub." href="#aniversarios">
+          <p class="widget__label">Reservas</p>
+          <p class="widget__value">Aniversário no Colder</p>
+          <p class="widget__note">Chame no WhatsApp</p>
+        </a>
+      </aside>
+
+      <div class="glass hero__control">
+        <button type="button" class="js-rot" data-dir="-1" aria-label="Girar caneca para a esquerda">‹</button>
+        <span>Caneca Colder</span>
+        <button type="button" class="js-rot" data-dir="1" aria-label="Girar caneca para a direita">›</button>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Chopp gelado</span><span>Música ao vivo</span><span>Porções</span><span>Drinks</span><span>Galinhada</span><span>Aniversários</span><span>#VEMPRACOLDER</span>
+        <span>Chopp gelado</span><span>Música ao vivo</span><span>Porções</span><span>Drinks</span><span>Galinhada</span><span>Aniversários</span><span>#VEMPRACOLDER</span>
+      </div>
+    </div>
+
+    <!-- A CASA (bento) -->
+    <section class="section" id="casa" aria-labelledby="casa-title">
+      <div class="section__head">
+        <h2 id="casa-title">Três motivos para ficar até o fim</h2>
+        <p>Cerveja na temperatura certa, palco com música boa e cozinha que não decepciona.</p>
+      </div>
+      <div class="bento">
+        <article class="glass tile tile--wide">
+          <img src="img/stock/servindo.jpg" alt="Chopp sendo servido no copo direto da torneira" loading="lazy">
+          <div class="tile__body">
+            <h3>Chopp tirado na hora</h3>
+            <p>Colarinho cremoso, copo gelado e aquele primeiro gole que justifica a semana.</p>
+          </div>
+        </article>
+        <article class="glass tile">
+          <img src="img/stock/guitarrista.jpg" alt="Guitarrista tocando sob holofotes" loading="lazy">
+          <div class="tile__body">
+            <h3>Música ao vivo</h3>
+            <p>Noites com som de verdade no palco.</p>
+          </div>
+        </article>
+        <article class="glass tile">
+          <img src="img/panela-carne.jpg" alt="Porção de carne servida em panela de ferro no Colder" loading="lazy">
+          <div class="tile__body">
+            <h3>Porções de respeito</h3>
+            <p>Servidas na panela de ferro, para dividir.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHOPP -->
+    <section class="section chopp" id="chopp" aria-labelledby="chopp-title">
+      <div class="glass chopp__panel">
+        <div class="chopp__text">
+          <h2 id="chopp-title">O nome já avisa: aqui é mais gelado</h2>
+          <p>No Colder, o chopp é o protagonista. Caneca trincando de gelada, espuma no ponto e torneira sempre pronta para a próxima rodada.</p>
+          <ul class="chopp__facts">
+            <li><strong>Caneca</strong><span>gelada de verdade</span></li>
+            <li><strong>Colarinho</strong><span>cremoso, no ponto</span></li>
+            <li><strong>Rodada</strong><span>sem espera no balcão</span></li>
+          </ul>
+        </div>
+        <img src="img/stock/caneca-gelada.jpg" alt="Caneca de chopp gelada com espuma transbordando" loading="lazy">
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="section" id="cardapio" aria-labelledby="cardapio-title">
+      <div class="section__head">
+        <h2 id="cardapio-title">Um cardápio de dar água na boca</h2>
+        <p>Porções para a mesa toda, drinks coloridos e a galinhada que já virou assunto em Sarzedo.</p>
+      </div>
+      <div class="menu">
+        <figure class="glass card3d">
+          <img src="img/batata-carne.jpg" alt="Porção de carne com batata frita e molhos" loading="lazy">
+          <figcaption><strong>Carne com fritas</strong><span>Clássico de mesa de bar.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/pasteis.jpg" alt="Pastéis dourados em panela de ferro com molho" loading="lazy">
+          <figcaption><strong>Pastéis</strong><span>Sequinhos e crocantes.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/frango-drinks.jpg" alt="Frango frito com drinks de limão e maracujá" loading="lazy">
+          <figcaption><strong>Frango e drinks</strong><span>Combinação que não falha.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/drink-vermelho.jpg" alt="Drink vermelho com frutas vermelhas na taça" loading="lazy">
+          <figcaption><strong>Drinks da casa</strong><span>Para quem prefere taça.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- MÚSICA -->
+    <section class="section musica" id="musica" aria-labelledby="musica-title">
+      <div class="musica__grid">
+        <img class="musica__big" src="img/stock/show-publico.jpg" alt="Público com as mãos para cima em frente ao palco iluminado" loading="lazy">
+        <div class="glass musica__card">
+          <h2 id="musica-title">Uma boa música faz a noite render</h2>
+          <p>Voz e violão, banda e festas temáticas: a programação muda e o clima de pub continua. Halloween, Dia dos Namorados e outras datas viram noite especial no Colder.</p>
+          <a class="btn btn--glass" href="https://www.instagram.com/colderpubsarzedo/" target="_blank" rel="noopener noreferrer">Ver a agenda no Instagram</a>
+        </div>
+        <img class="musica__small" src="img/stock/violao.jpg" alt="Mãos tocando violão" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ANIVERSÁRIOS -->
+    <section class="section" id="aniversarios" aria-labelledby="aniv-title">
+      <div class="glass eventos">
+        <img src="img/stock/brinde.jpg" alt="Duas canecas de chopp brindando" loading="lazy">
+        <div class="eventos__body">
+          <h2 id="aniv-title">Seu aniversário com chopp gelado e a galera toda</h2>
+          <p>Separamos o espaço para o seu grupo e você só se preocupa em chegar. Reserve com antecedência, as datas mais disputadas acabam rápido.</p>
+          <ul>
+            <li>Aniversários e comemorações</li>
+            <li>Confraternização da firma</li>
+            <li>Encontro da turma</li>
+          </ul>
+          <a class="btn btn--primary js-whats" data-msg="Olá! Quero reservar meu aniversário no Colder Pub." href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Reservar meu aniversário</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section insta" aria-labelledby="insta-title">
+      <div class="section__head section__head--row">
+        <h2 id="insta-title">#VEMPRACOLDER</h2>
+        <a class="btn btn--glass" href="https://www.instagram.com/colderpubsarzedo/" target="_blank" rel="noopener noreferrer">Seguir @colderpubsarzedo</a>
+      </div>
+      <div class="insta__row">
+        <img src="img/chopp-costela.jpg" alt="Canecas de chopp com costela e fritas" loading="lazy">
+        <img src="img/drinks.jpg" alt="Drinks do Colder" loading="lazy">
+        <img src="img/panela-carne.jpg" alt="Porção na panela de ferro" loading="lazy">
+        <img src="img/frango-drinks.jpg" alt="Frango e drinks" loading="lazy">
+        <img src="img/pasteis.jpg" alt="Pastéis com molho" loading="lazy">
+        <img src="img/batata-carne.jpg" alt="Carne com batata frita" loading="lazy">
+      </div>
+    </section>
+
+    <!-- LOCAL -->
+    <section class="section info" id="local" aria-labelledby="local-title">
+      <div class="glass info__panel">
+        <h2 id="local-title">Onde estamos</h2>
+        <p>Rua Joaquim Luiz Gomes, Centro · Sarzedo-MG. O Colder também tem outras unidades: confira no Instagram.</p>
+        <ul class="info__list">
+          <li><span>Reservas e aniversários</span><a class="js-whats" href="#reserva">(31) 98727-7951</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/colderpubsarzedo/" target="_blank" rel="noopener noreferrer">@colderpubsarzedo</a></li>
+        </ul>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Colder%20Pub%20Sarzedo%20MG" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps</a>
+      </div>
+      <div class="glass info__panel info__panel--map">
+        <iframe title="Mapa com a localização do Colder Pub em Sarzedo-MG" src="https://www.google.com/maps?q=Colder%20Pub%20Sarzedo%20MG&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- RESERVA -->
+    <section class="reserva" id="reserva" aria-labelledby="reserva-title">
+      <img class="reserva__bg" src="img/stock/balcao.jpg" alt="" loading="lazy">
+      <div class="glass reserva__card">
+        <h2 id="reserva-title"><span class="logo__colder">COLDER</span><span class="logo__pub">pub</span></h2>
+        <p>Reserve sua mesa ou seu aniversário em um minuto. Diga o dia, o horário e quantas pessoas vêm com você.</p>
+        <a class="btn btn--primary btn--large js-whats" href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Reservar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="logo"><span class="logo__colder">COLDER</span><span class="logo__pub">pub</span></span>
+    <p>Chopp, música e boa comida em Sarzedo-MG.</p>
+    <p><a href="https://www.instagram.com/colderpubsarzedo/" target="_blank" rel="noopener noreferrer">Instagram @colderpubsarzedo</a></p>
+    <p class="footer__small">Beba com moderação. Venda de bebidas alcoólicas proibida para menores de 18 anos. Algumas fotos ilustrativas: Unsplash.</p>
+  </footer>
+
+  <div class="preview-tag" role="note">Prévia para aprovação · site em desenvolvimento</div>
+
+  <script src="script.js?v=2" defer></script>
+  <script type="module" src="scene.js?v=2"></script>
+</body>
+</html>
