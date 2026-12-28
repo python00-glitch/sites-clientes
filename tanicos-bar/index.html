@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanico's Bar · Sarzedo-MG</title>
+  <meta name="description" content="Tanico's Bar em Sarzedo-MG: gastronomia de excelência, drinks especiais e um espaço para celebrar os melhores momentos. Reserve sua mesa.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#07140f">
+  <meta property="og:title" content="Tanico's Bar · Sarzedo-MG">
+  <meta property="og:description" content="Seu lugar para celebrar os melhores momentos.">
+  <meta property="og:image" content="img/stock/hero-jardim.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Lobster+Two:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav" id="topo">
+    <a class="nav__brand" href="#topo" aria-label="Tanico's Bar, voltar ao início">Tanico's<span>bar</span></a>
+    <nav class="nav__pill" aria-label="Principal">
+      <a href="#experiencia">Experiência</a>
+      <a href="#drinks">Drinks</a>
+      <a href="#pratos">Pratos</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#horarios">Horários</a>
+    </nav>
+    <a class="btn btn--glass js-whats" href="#reserva">Reservar</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__bg" src="img/stock/hero-jardim.jpg" alt="" fetchpriority="high">
+      <div class="hero__fog" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="umbrella" role="img" aria-label="Guarda-sol 3D do Tanico's sobre uma mesa de madeira com um drink. Arraste ou use as setas para girar."></canvas>
+
+      <div class="hero__copy">
+        <h1 id="hero-title">Seu lugar para celebrar os melhores momentos</h1>
+        <p>Gastronomia de excelência e drinks especiais, entre plantas, madeira e guarda-sóis, em Sarzedo.</p>
+        <a class="btn btn--primary js-whats" href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Reservar uma mesa</a>
+        <div class="hero__proof">
+          <div class="avatars" aria-hidden="true">
+            <img src="img/clientes-mesa.jpg" alt="">
+            <img src="img/vem-pro-tanicos.jpg" alt="">
+            <img src="img/drink-morango.jpg" alt="">
+          </div>
+          <p><strong>11,9 mil</strong> pessoas acompanham o bar no Instagram</p>
+        </div>
+      </div>
+
+      <aside class="hero__widgets" aria-label="Agora no Tanico's">
+        <div class="glass widget">
+          <p class="widget__label">Hoje</p>
+          <svg class="arc" viewBox="0 0 120 64" aria-hidden="true"><path class="arc__track" d="M8 60 A52 52 0 0 1 112 60"/><path class="arc__fill js-arc" d="M8 60 A52 52 0 0 1 112 60"/><circle class="arc__dot js-arc-dot" r="4" cx="8" cy="60"/></svg>
+          <p class="widget__value js-status">Carregando horário…</p>
+        </div>
+        <div class="glass widget widget--drink">
+          <p class="widget__label">Drink da casa</p>
+          <img src="img/drink-mentirosa.jpg" alt="" class="widget__thumb">
+          <p class="widget__value">Mentirosa</p>
+          <p class="widget__note">Com pimenta na borda da taça</p>
+        </div>
+      </aside>
+
+      <div class="glass hero__control">
+        <button type="button" class="js-rot" data-dir="-1" aria-label="Girar guarda-sol para a esquerda">‹</button>
+        <span>Guarda-sol Tanico's</span>
+        <button type="button" class="js-rot" data-dir="1" aria-label="Girar guarda-sol para a direita">›</button>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Drinks autorais</span><span>Cozinha da casa</span><span>Área ao ar livre</span><span>Salão coberto</span><span>Happy hour</span><span>Aniversários</span><span>Confraternizações</span>
+        <span>Drinks autorais</span><span>Cozinha da casa</span><span>Área ao ar livre</span><span>Salão coberto</span><span>Happy hour</span><span>Aniversários</span><span>Confraternizações</span>
+      </div>
+    </div>
+
+    <!-- EXPERIÊNCIA (bento) -->
+    <section class="section" id="experiencia" aria-labelledby="exp-title">
+      <div class="section__head">
+        <h2 id="exp-title">Do almoço à última rodada</h2>
+        <p>Um só lugar para a refeição da semana, o happy hour e as datas que merecem brinde.</p>
+      </div>
+      <div class="bento">
+        <article class="glass tile tile--wide">
+          <img src="img/stock/varanda.jpg" alt="Área externa com mesas de madeira sob luzes penduradas à noite" loading="lazy">
+          <div class="tile__body">
+            <h3>Área ao ar livre</h3>
+            <p>Mesas de madeira, guarda-sóis e muito verde. À noite, o jardim acende.</p>
+          </div>
+        </article>
+        <article class="glass tile">
+          <img src="img/stock/drinks-trio.jpg" alt="Três coquetéis coloridos sobre balcão escuro" loading="lazy">
+          <div class="tile__body">
+            <h3>Drinks especiais</h3>
+            <p>Clássicos bem feitos e criações da casa.</p>
+          </div>
+        </article>
+        <article class="glass tile">
+          <img src="img/stock/file.jpg" alt="Filé grelhado fatiado em prato de cerâmica" loading="lazy">
+          <div class="tile__body">
+            <h3>Cozinha da casa</h3>
+            <p>Almoço executivo e pratos para dividir.</p>
+          </div>
+        </article>
+        <article class="glass tile tile--hours">
+          <div class="tile__body">
+            <h3>Janela de hoje</h3>
+            <p class="js-today-text">Confira quando estamos abertos.</p>
+          </div>
+          <div class="dayline" aria-hidden="true">
+            <div class="dayline__bar js-dayline"></div>
+            <div class="dayline__now js-now"></div>
+            <div class="dayline__ticks"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DRINKS -->
+    <section class="section" id="drinks" aria-labelledby="drinks-title">
+      <div class="section__head">
+        <h2 id="drinks-title">Drinks que pedem uma segunda rodada</h2>
+        <p>Fruta de verdade, gelo até a boca e um toque de personalidade em cada copo.</p>
+      </div>
+      <div class="drinks">
+        <figure class="glass card3d">
+          <img src="img/stock/caipirinha.jpg" alt="Caipirinha de limão em copo baixo com limões cortados" loading="lazy">
+          <figcaption><strong>Caipirinha</strong><span>Limão, açúcar e cachaça, do jeito certo.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/stock/mojito.jpg" alt="Mojito com hortelã e limão em copo alto" loading="lazy">
+          <figcaption><strong>Mojito</strong><span>Hortelã fresca e muito gelo.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/stock/drink-laranja.jpg" alt="Coquetel com casca de laranja sobre o balcão" loading="lazy">
+          <figcaption><strong>Clássicos de balcão</strong><span>Os clássicos do balcão, bem executados.</span></figcaption>
+        </figure>
+        <figure class="glass card3d">
+          <img src="img/stock/barman.jpg" alt="Barman servindo bebida âmbar em copo com gelo" loading="lazy">
+          <figcaption><strong>Montados na hora</strong><span>Peça do seu jeito, a casa prepara.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PRATOS -->
+    <section class="section pratos" id="pratos" aria-labelledby="pratos-title">
+      <div class="section__head">
+        <h2 id="pratos-title">Na cozinha, fartura com capricho</h2>
+      </div>
+      <div class="pratos__grid">
+        <article class="glass prato">
+          <img src="img/stock/picanha.jpg" alt="Carne grelhada fatiada servida em tábua" loading="lazy">
+          <div class="prato__body">
+            <h3>Para dividir</h3>
+            <p>Carnes na chapa, porções generosas e acompanhamentos que somem rápido da mesa.</p>
+          </div>
+        </article>
+        <article class="glass prato">
+          <img src="img/stock/file.jpg" alt="Filé grelhado com batatas em prato branco" loading="lazy">
+          <div class="prato__body">
+            <h3>Almoço executivo</h3>
+            <p>De segunda a sexta, das 11h às 14h. Refeição completa e bem servida.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="section" id="eventos" aria-labelledby="eventos-title">
+      <div class="glass eventos">
+        <img src="img/stock/amigos.jpg" alt="Amigos brindando ao redor de uma mesa" loading="lazy">
+        <div class="eventos__body">
+          <h2 id="eventos-title">Aniversários, confraternizações e encontros que viram tradição</h2>
+          <p>Reservamos o espaço para o seu grupo, ajudamos com o cardápio e cuidamos do resto. Você só precisa chegar.</p>
+          <ul>
+            <li>Aniversários e comemorações em família</li>
+            <li>Confraternização de empresas</li>
+            <li>Happy hour com a turma</li>
+          </ul>
+          <a class="btn btn--primary js-whats" data-msg="Olá! Quero organizar um evento no Tanico's." href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Planejar meu evento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section insta" aria-labelledby="insta-title">
+      <div class="section__head section__head--row">
+        <h2 id="insta-title">Direto do nosso Instagram</h2>
+        <a class="btn btn--glass" href="https://www.instagram.com/tanicosbar/" target="_blank" rel="noopener noreferrer">Seguir @tanicosbar</a>
+      </div>
+      <div class="insta__row">
+        <img src="img/espaco-verde.jpg" alt="Parede verde com o letreiro Tanico's e guarda-sol" loading="lazy">
+        <img src="img/drink-mentirosa.jpg" alt="Drink Mentirosa com pimenta" loading="lazy">
+        <img src="img/proibido-estacionar.jpg" alt="Quadro: Proibido estacionar na vida" loading="lazy">
+        <img src="img/caipirinha.jpg" alt="Caipirinha da casa" loading="lazy">
+        <img src="img/clientes-mesa.jpg" alt="Clientes reunidos à mesa" loading="lazy">
+        <img src="img/interior.jpg" alt="Salão interno do Tanico's" loading="lazy">
+      </div>
+    </section>
+
+    <!-- HORÁRIOS + MAPA -->
+    <section class="section info" id="horarios" aria-labelledby="horarios-title">
+      <div class="glass info__panel">
+        <h2 id="horarios-title">Horário de funcionamento</h2>
+        <table class="hours">
+          <caption class="sr-only">Horários de funcionamento por dia da semana</caption>
+          <tbody>
+            <tr data-days="1"><th scope="row">Segunda</th><td>11h às 14h</td></tr>
+            <tr data-days="2,3,4"><th scope="row">Terça a quinta</th><td>11h às 14h e 18h às 23h</td></tr>
+            <tr data-days="5"><th scope="row">Sexta</th><td>11h às 14h e 18h à 0h</td></tr>
+            <tr data-days="6"><th scope="row">Sábado</th><td>19h à 0h</td></tr>
+            <tr data-days="0"><th scope="row">Domingo</th><td>18h às 23h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="glass info__panel" id="local">
+        <h2>Onde estamos</h2>
+        <p>Sarzedo, Minas Gerais.</p>
+        <iframe title="Mapa com a localização do Tanico's Bar em Sarzedo-MG" src="https://www.google.com/maps?q=Tanico%27s%20Bar%20Sarzedo%20MG&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Tanico%27s%20Bar%20Sarzedo%20MG" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps</a>
+      </div>
+    </section>
+
+    <!-- RESERVA -->
+    <section class="reserva" id="reserva" aria-labelledby="reserva-title">
+      <img class="reserva__bg" src="img/stock/varanda.jpg" alt="" loading="lazy">
+      <div class="glass reserva__card">
+        <h2 id="reserva-title">Vem pro Tanico's</h2>
+        <p>Reserve sua mesa em um minuto pelo WhatsApp. Diga o dia, o horário e quantas pessoas vêm com você.</p>
+        <a class="btn btn--primary btn--large js-whats" href="#reserva"><span class="btn__dot" aria-hidden="true"></span>Reservar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="nav__brand">Tanico's<span>bar</span></span>
+    <p>Gastronomia e drinks em Sarzedo-MG.</p>
+    <p><a href="https://www.instagram.com/tanicosbar/" target="_blank" rel="noopener noreferrer">Instagram @tanicosbar</a></p>
+    <p class="footer__small">Beba com moderação. Venda de bebidas alcoólicas proibida para menores de 18 anos. Algumas fotos ilustrativas: Unsplash.</p>
+  </footer>
+
+  <div class="preview-tag" role="note">Prévia para aprovação · site em desenvolvimento</div>
+
+  <script src="script.js?v=10" defer></script>
+  <script type="module" src="scene.js?v=10"></script>
+</body>
+</html>
