@@ -1,0 +1,13 @@
+*.txt
+*.md
+img/bairro.jpg
+img/barbeiro-1.jpg
+img/barbeiro-2.jpg
+img/stock/cadeira.jpg
+img/stock/kit-madeira.jpg
+img/stock/maquina.jpg
+img/stock/navalha-tattoo.jpg
+img/stock/poste.jpg
+img/stock/salao.jpg
+img/stock/tesoura.jpg
+.gitignore
