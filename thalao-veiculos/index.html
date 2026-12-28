@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thalão Veículos · Seminovos em BH com entrega MG ⇄ MT</title>
+<meta name="description" content="Thalão Veículos: seminovos selecionados em Belo Horizonte, com procedência, financiamento, avaliação de troca e entrega entre Minas Gerais e Mato Grosso.">
+<meta name="theme-color" content="#04060a">
+<meta property="og:title" content="Thalão Veículos · Entregando o que há de melhor">
+<meta property="og:description" content="Seminovos selecionados em BH. Procedência, financiamento e entrega MG ⇄ MT.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060a'/%3E%3Cpath d='M14 40h36M18 40l4-10h20l6 10' stroke='%231fa2ff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoDealer","name":"Thalão Veículos","slogan":"Entregando o que há de melhor","areaServed":["Belo Horizonte","Minas Gerais","Mato Grosso"],"address":{"@type":"PostalAddress","addressLocality":"Belo Horizonte","addressRegion":"MG","addressCountry":"BR"},"telephone":["+55-31-98608-0646","+55-66-99252-7474"],"sameAs":["https://www.instagram.com/thalaoveiculos/"]}
+</script>
+<style>
+:root{
+  --bg:#04060a; --bg2:#070b12; --ink:#e8f4ff; --muted:#8392a5; --line:rgba(120,190,255,.14);
+  --blue:#1fa2ff; --cyan:#5ce1ff; --deep:#0a3d7a; --red:#ff3b4d;
+  --glass:rgba(255,255,255,.035); --glass2:rgba(31,162,255,.07);
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
+  --fd:"Michroma",system-ui,sans-serif; --fb:"Inter Tight",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased;scroll-behavior:auto}
+body{overflow-x:hidden;line-height:1.5}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img,svg{display:block}
+::selection{background:var(--blue);color:#001}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wrap{width:min(1320px,92vw);margin-inline:auto}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* glass */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 60px -30px rgba(0,0,0,.8)}
+
+/* buttons */
+.btn{--h:52px;display:inline-flex;align-items:center;gap:.7rem;height:var(--h);padding:0 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;position:relative;overflow:hidden;cursor:pointer;border:0;transition:transform .4s var(--ease)}
+.btn span{position:relative;z-index:1}
+.btn-primary{background:var(--blue);color:#00111f;box-shadow:0 0 0 1px rgba(92,225,255,.5),0 10px 40px -8px rgba(31,162,255,.7)}
+.btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn-primary:hover::before{transform:translateX(120%)}
+.btn-ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-ghost:hover{border-color:rgba(92,225,255,.5)}
+.btn svg{width:18px;height:18px;position:relative;z-index:1}
+
+/* preloader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;gap:1rem}
+#loader .lcar{width:min(420px,70vw)}
+#loader .lcar path,#loader .lcar circle{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--blue))}
+#loader .beam{fill:url(#beamGrad);opacity:0}
+#loader .lcount{font-family:var(--fd);font-size:clamp(2rem,6vw,3.6rem);letter-spacing:.06em;text-align:center}
+#loader .lcount small{font-family:var(--fm);font-size:.8rem;color:var(--muted);letter-spacing:.2em;margin-left:.4rem}
+#loader .curtain{position:absolute;left:0;right:0;height:50%;background:var(--bg);z-index:-1}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(92,225,255,.6);border-radius:50%;pointer-events:none;z-index:95;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s;mix-blend-mode:normal}
+.cursor b{font-family:var(--fm);font-size:.6rem;letter-spacing:.15em;opacity:0;color:#00111f;transition:opacity .2s}
+.cursor.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--blue);border-color:var(--blue)}
+.cursor.big b{opacity:1}
+@media (hover:none){.cursor{display:none}}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;width:min(1320px,94vw);display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;transition:transform .6s var(--ease)}
+.nav.hide{transform:translate(-50%,-140%)}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo strong{font-family:var(--fd);font-size:1.05rem;letter-spacing:.18em;color:var(--blue);text-shadow:0 0 18px rgba(31,162,255,.6)}
+.logo em{font-style:normal;font-family:var(--fd);font-size:.5rem;letter-spacing:.62em;margin-top:5px;color:var(--ink);opacity:.85}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul a{font-size:.88rem;color:var(--muted);transition:color .3s}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{--h:44px;font-size:.85rem}
+@media (max-width:880px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding-bottom:7vh;overflow:hidden;isolation:isolate}
+#road{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 50% 45%,transparent,var(--bg) 85%),linear-gradient(to top,var(--bg) 2%,transparent 40%)}
+.spot{position:absolute;width:60vmax;height:60vmax;left:0;top:0;margin:-30vmax 0 0 -30vmax;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(31,162,255,.16),transparent 60%);pointer-events:none}
+.hero h1{font-family:var(--fd);font-weight:400;font-size:clamp(1.9rem,6.6vw,7rem);line-height:1;white-space:nowrap;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ch{display:inline-block;will-change:transform}
+.hero h1 .blue{color:var(--blue);text-shadow:0 0 40px rgba(31,162,255,.55)}
+.hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(232,244,255,.85)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero p.lead{max-width:440px;color:#b9c6d6;font-size:1.06rem}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.widgets{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:.7rem}
+.wdg{padding:14px 16px;border-radius:18px}
+.wdg .v{font-family:var(--fd);font-size:1.15rem;margin-top:8px;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#2bff9a;box-shadow:0 0 0 0 rgba(43,255,154,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(43,255,154,0)}100%{box-shadow:0 0 0 0 rgba(43,255,154,0)}}
+.route-mini{display:flex;align-items:center;gap:.5rem}
+.route-mini i{width:46px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));position:relative;overflow:hidden;border-radius:2px}
+.route-mini i::after{content:"";position:absolute;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--cyan);animation:drive 2.2s linear infinite}
+@keyframes drive{from{left:-6px}to{left:46px}}
+@media (max-width:880px){.widgets{grid-template-columns:repeat(2,1fr);width:100%}.widgets .wdg:last-child{grid-column:span 2}}
+.scrollcue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scrollcue span{width:1px;height:38px;background:linear-gradient(var(--cyan),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:linear-gradient(90deg,var(--bg),var(--bg2),var(--bg))}
+.ticker .trk{display:flex;gap:3.5rem;width:max-content;font-family:var(--fd);font-size:clamp(1.2rem,2.6vw,2.2rem);letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(232,244,255,.35);will-change:transform}
+.ticker .trk b{color:var(--blue);-webkit-text-stroke:0;font-weight:400}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(90px,14vh,160px) 0}
+.eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--blue)}
+.h2{font-family:var(--fd);font-weight:400;font-size:clamp(1.8rem,4.6vw,4rem);line-height:1.05;text-transform:uppercase;letter-spacing:-.005em}
+.h2 .blue{color:var(--blue)}
+
+/* estoque */
+#estoque{padding-top:clamp(90px,14vh,150px);overflow:hidden}
+.est-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.82rem;cursor:pointer;transition:all .3s var(--ease)}
+.chip[aria-pressed="true"]{background:var(--blue);color:#00111f;border-color:var(--blue);box-shadow:0 0 24px -4px var(--blue)}
+.track-wrap{padding-bottom:6vh}
+.track{display:flex;gap:1.4rem;padding-left:4vw;padding-right:4vw;width:max-content}
+.card{position:relative;width:min(400px,82vw);border-radius:26px;padding:20px;cursor:pointer;transform-style:preserve-3d;transition:border-color .4s,box-shadow .4s;flex:none}
+.card:hover{border-color:rgba(92,225,255,.45);box-shadow:0 30px 80px -30px rgba(31,162,255,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-family:var(--fm);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--cyan)}
+.stage{position:relative;height:190px;margin:12px -6px 8px;border-radius:18px;background:radial-gradient(80% 70% at 50% 100%,rgba(31,162,255,.18),transparent 70%),repeating-linear-gradient(90deg,rgba(120,190,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(120,190,255,.05) 0 1px,transparent 1px 28px);overflow:hidden;display:grid;place-items:center}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:26px;height:10px;border-radius:50%;background:radial-gradient(rgba(31,162,255,.6),transparent 70%);filter:blur(6px)}
+.car-svg{width:92%;transform:translateZ(40px)}
+.car-svg .b{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.car-svg .w{fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.8}
+.car-svg .wh{fill:none;stroke:var(--ink);stroke-width:1.8}
+.car-svg .rim{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:3 4}
+.car-svg .hl{fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+.car-svg .tl{fill:var(--red);filter:drop-shadow(0 0 5px var(--red))}
+.car-svg .beam{fill:url(#beam);opacity:0;transition:opacity .5s}
+.card:hover .car-svg .beam{opacity:1}
+.card:hover .rim{animation:spin 1.2s linear infinite}
+@keyframes spin{to{stroke-dashoffset:-28}}
+.card h3{font-family:var(--fd);font-weight:400;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+.card .ver{color:var(--muted);font-size:.86rem;margin-top:2px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:14px 0}
+.specs div{padding:.55rem .6rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(120,190,255,.08)}
+.specs dt{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.specs dd{font-size:.86rem;font-weight:500;margin-top:2px}
+.price{display:flex;justify-content:space-between;align-items:flex-end;padding-top:12px;border-top:1px dashed var(--line)}
+.price strong{font-family:var(--fd);font-size:1.3rem;font-weight:400;color:var(--ink)}
+.price small{display:block;color:var(--muted);font-size:.78rem}
+.price .go{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#00111f;transition:transform .4s var(--ease)}
+.card:hover .go{transform:rotate(-45deg)}
+.est-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.6rem}
+.progress{height:2px;flex:1;min-width:160px;background:var(--line);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+@media (max-width:900px){.track{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding-bottom:10px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.card{scroll-snap-align:center}}
+
+/* manifesto */
+.manifesto p{font-family:var(--fd);font-size:clamp(1.4rem,3.6vw,3.2rem);line-height:1.22;text-transform:uppercase;letter-spacing:-.005em;max-width:20ch;max-width:none}
+.manifesto .w{opacity:.12;transition:none}
+.manifesto .w.hl{color:var(--blue)}
+
+/* rota */
+.rota-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:center}
+.rota-card{padding:clamp(20px,3vw,36px);border-radius:28px;position:relative;overflow:hidden}
+#map{width:100%;height:auto}
+#map .grid line{stroke:rgba(120,190,255,.07)}
+#map .path-bg{fill:none;stroke:rgba(120,190,255,.15);stroke-width:2;stroke-dasharray:4 8}
+#map .path{fill:none;stroke:url(#routeGrad);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--blue))}
+#map .node{fill:var(--bg);stroke:var(--cyan);stroke-width:2}
+#map .ping{fill:none;stroke:var(--cyan);stroke-width:1.5;animation:ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+#map text{font-family:var(--fd);font-size:13px;fill:var(--ink);letter-spacing:.12em}
+#map .sub{font-family:var(--fm);font-size:9px;fill:var(--muted);letter-spacing:.2em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:2rem}
+.stat{padding:16px;border-radius:18px}
+.stat b{font-family:var(--fd);font-weight:400;font-size:clamp(1.3rem,2.4vw,1.9rem);display:block;margin-top:6px}
+@media (max-width:900px){.rota-grid{grid-template-columns:1fr}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(180px,auto);gap:1rem;margin-top:3rem}
+.bx{padding:26px;border-radius:26px;position:relative;overflow:hidden}
+.bx h3{font-family:var(--fd);font-weight:400;font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;margin:14px 0 8px}
+.bx p{color:#a9b7c8;font-size:.95rem;max-width:42ch}
+.bx .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--line);color:var(--cyan)}
+.bx .ico svg{width:22px;height:22px}
+.b1{grid-column:span 3;grid-row:span 2}.b2{grid-column:span 3}.b3{grid-column:span 3}.b4{grid-column:span 2}.b5{grid-column:span 4}
+.b1::after{content:"";position:absolute;right:-20%;bottom:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(31,162,255,.25),transparent 65%)}
+.checklist{list-style:none;margin-top:1.4rem;display:grid;gap:.55rem}
+.checklist li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;padding:.65rem .85rem;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(120,190,255,.08)}
+.checklist li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#00111f;font-style:normal;font-size:.7rem;flex:none}
+@media (max-width:900px){.bento{grid-template-columns:1fr}.bento>*{grid-column:auto!important;grid-row:auto!important}}
+
+/* simulador */
+.sim{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding:clamp(22px,4vw,48px);border-radius:32px}
+.gauge{position:relative;max-width:440px;width:100%;margin-inline:auto;padding-bottom:56px}
+.gauge svg{width:100%}
+.gauge .tick{stroke:rgba(232,244,255,.35);stroke-width:2}
+.gauge .tick.major{stroke:var(--ink);stroke-width:3}
+.gauge .arc-bg{fill:none;stroke:rgba(120,190,255,.1);stroke-width:14;stroke-linecap:round}
+.gauge .arc{fill:none;stroke:url(#gaugeGrad);stroke-width:14;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--blue))}
+.gauge .needle{transform-origin:200px 200px;transition:transform .9s cubic-bezier(.3,1.4,.4,1)}
+.gauge .readout{position:absolute;left:0;right:0;top:74%;text-align:center}
+.gauge .readout b{font-family:var(--fd);font-weight:400;font-size:clamp(1.6rem,4vw,2.6rem);display:block}
+.ctrl{display:grid;gap:1.4rem}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;color:#b9c6d6;margin-bottom:.6rem}
+.ctrl label output{font-family:var(--fm);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p,50%),rgba(120,190,255,.15) var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 0 18px var(--blue)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--blue);box-shadow:0 0 18px var(--blue)}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg button{flex:1;min-width:58px;padding:.6rem;border-radius:12px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-family:var(--fm);font-size:.8rem}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#00111f;border-color:var(--blue)}
+.note{font-size:.75rem;color:var(--muted)}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+
+/* troca */
+.troca{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+form.tf{padding:clamp(20px,3vw,34px);border-radius:28px;display:grid;gap:1rem}
+.field{display:grid;gap:.4rem}
+.field span{font-size:.8rem;color:var(--muted)}
+.field input,.field select{height:52px;padding:0 1rem;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);outline:none;transition:border-color .3s,box-shadow .3s}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,162,255,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:900px){.troca{grid-template-columns:1fr}}
+
+/* cta final */
+.final{text-align:center;padding:clamp(110px,18vh,200px) 0;overflow:hidden}
+.final .big{font-family:var(--fd);font-size:clamp(3rem,13vw,13rem);line-height:.9;text-transform:uppercase;letter-spacing:-.02em;background:linear-gradient(100deg,var(--ink) 35%,var(--cyan) 48%,var(--blue) 52%,var(--ink) 65%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s linear infinite}
+@keyframes sweep{from{background-position:100% 0}to{background-position:-100% 0}}
+.phones{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem}
+.phone{padding:16px 22px;border-radius:20px;text-align:left;display:flex;gap:1rem;align-items:center;transition:transform .4s var(--ease),border-color .3s}
+.phone:hover{transform:translateY(-4px);border-color:rgba(92,225,255,.5)}
+.phone b{font-family:var(--fd);font-weight:400;font-size:1rem;display:block;margin-top:2px}
+.phone .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#00111f}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* modal */
+dialog#car{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(980px,94vw);width:100%;margin:auto}
+dialog#car::backdrop{background:rgba(2,4,8,.72);backdrop-filter:blur(8px)}
+.mbox{border-radius:30px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;position:relative}
+.mbox .stage{height:300px;margin:0}
+.mclose{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:1.2rem;z-index:2}
+.mlist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1rem 0}
+.mlist li{padding:.7rem .8rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(120,190,255,.08);font-size:.88rem}
+.mlist li span{display:block;font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.badge-ok{display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;color:#2bff9a;margin-top:.6rem}
+@media (max-width:820px){.mbox{grid-template-columns:1fr}.mbox .stage{height:200px}}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 40px -6px rgba(37,211,102,.6);transition:transform .4s var(--ease)}
+.fab:hover{transform:scale(1.08) rotate(-8deg)}
+.fab svg{width:28px;height:28px}
+
+.reveal{opacity:0;transform:translateY(40px)}
+/* mobile */
+html,body{overflow-x:clip;max-width:100%}
+.grain{inset:0}
+@media (max-width:900px){
+  .rota-grid,.sim,.troca,.bento{grid-template-columns:minmax(0,1fr)}
+  .widgets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wdg .v{font-size:.95rem;white-space:normal;flex-wrap:wrap}
+  .hero{padding-top:110px;align-items:center}
+  .hero-row{margin-top:1.6rem}
+  .hero .ctas .btn{flex:1;justify-content:center}
+  .nav{padding:8px 8px 8px 18px}
+  .nav .btn{--h:40px;padding:0 1rem}
+  .track{width:100%;padding-left:4vw}
+  .card{width:82vw}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{padding:12px}
+  .stat b{font-size:.82rem;overflow-wrap:anywhere}
+  .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .phone{width:100%}
+  .final .big{font-size:clamp(2.6rem,15vw,6rem)}
+  .scrollcue{display:none}
+  .sec{padding:80px 0}
+}
+@media (max-width:420px){.hero h1{font-size:8.6vw}.h2{font-size:1.55rem}.manifesto p{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.manifesto .w{opacity:1}}
+</style>
+</head>
+<body class="loading">
+<a href="#estoque" class="sr">Pular para o estoque</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><b>VER</b></div>
+
+<!-- shared svg defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#5ce1ff" stop-opacity=".55"/><stop offset="1" stop-color="#5ce1ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beamGrad" x1="0" x2="1"><stop offset="0" stop-color="#5ce1ff" stop-opacity=".7"/><stop offset="1" stop-color="#1fa2ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#1fa2ff"/><stop offset="1" stop-color="#5ce1ff"/></linearGradient>
+    <linearGradient id="gaugeGrad" x1="0" x2="1"><stop offset="0" stop-color="#0a3d7a"/><stop offset=".6" stop-color="#1fa2ff"/><stop offset="1" stop-color="#5ce1ff"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="loader" role="status" aria-label="Carregando">
+  <div class="curtain" style="top:0"></div><div class="curtain" style="bottom:0"></div>
+  <svg class="lcar" viewBox="0 0 400 150" aria-hidden="true">
+    <path class="beam" d="M380 92 L400 70 L400 120 Z"/>
+    <path d="M18 114 L22 96 Q26 86 48 82 L118 74 Q150 50 196 46 L246 46 Q280 48 312 74 L356 80 Q378 84 382 98 L384 114 L334 114 A28 28 0 0 0 278 114 L132 114 A28 28 0 0 0 76 114 Z"/>
+    <path d="M128 74 Q156 54 196 52 L244 52 Q272 54 298 74 Z"/>
+    <circle cx="104" cy="114" r="22"/><circle cx="306" cy="114" r="22"/>
+  </svg>
+  <div class="lcount"><span id="kmh">000</span><small>KM/H</small></div>
+</div>
+
+<header class="nav glass" id="nav">
+  <a href="#top" class="logo" aria-label="Thalão Veículos, início"><strong>THALÃO</strong><em>VEÍCULOS</em></a>
+  <nav aria-label="Principal"><ul>
+    <li><a href="#estoque">Estoque</a></li>
+    <li><a href="#rota">Rota MG ⇄ MT</a></li>
+    <li><a href="#simulador">Simular parcela</a></li>
+    <li><a href="#troca">Avaliar troca</a></li>
+  </ul></nav>
+  <a class="btn btn-primary" href="https://wa.me/5531986080646?text=Ol%C3%A1%2C%20Thal%C3%A3o!%20Vim%20pelo%20site." target="_blank" rel="noopener"><span>Falar agora</span></a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Apresentação">
+  <canvas id="road" aria-hidden="true"></canvas>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="mono reveal-h" style="margin-bottom:1.4rem">● Seminovos selecionados · Belo Horizonte</p>
+    <h1 aria-label="Entregando o que há de melhor">
+      <span class="ln" aria-hidden="true"><span class="split">Entregando</span></span>
+      <span class="ln" aria-hidden="true"><span class="split out">o que há</span></span>
+      <span class="ln" aria-hidden="true"><span class="split blue">de melhor</span></span>
+    </h1>
+    <div class="hero-row">
+      <div>
+        <p class="lead reveal-h">Carro escolhido a dedo, procedência na mesa e preço sem rodeio. Você escolhe aqui, a gente entrega em BH ou no Mato Grosso.</p>
+        <div class="ctas reveal-h">
+          <a class="btn btn-primary" href="#estoque"><span>Ver estoque</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#troca"><span>Avaliar minha troca</span></a>
+        </div>
+      </div>
+      <div class="widgets" aria-label="Status da loja">
+        <div class="wdg glass reveal-h"><div class="mono">Rota ativa</div><div class="v"><span class="route-mini">MG<i></i>MT</span></div></div>
+        <div class="wdg glass reveal-h"><div class="mono">BH · agora</div><div class="v"><span class="dot" id="opendot"></span><span id="clock">--:--</span></div></div>
+        <div class="wdg glass reveal-h"><div class="mono">No pátio</div><div class="v"><span id="count">0</span>&nbsp;carros</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue mono" aria-hidden="true">role<span></span></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="trk" id="trk"></div></div>
+
+<section id="estoque" aria-labelledby="est-t">
+  <div class="wrap">
+    <div class="est-head">
+      <div>
+        <p class="eyebrow mono">01 · Estoque</p>
+        <h2 class="h2" id="est-t">Escolha o seu <span class="blue">próximo</span></h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por tipo">
+        <button class="chip" aria-pressed="true" data-f="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-f="suv">SUV</button>
+        <button class="chip" aria-pressed="false" data-f="picape">Picape</button>
+        <button class="chip" aria-pressed="false" data-f="sedan">Sedã</button>
+        <button class="chip" aria-pressed="false" data-f="hatch">Hatch</button>
+      </div>
+    </div>
+  </div>
+  <div class="track-wrap">
+    <div class="track" id="track"></div>
+  </div>
+  <div class="wrap est-foot">
+    <span class="mono">Arraste ou role · fotos reais entram na versão final</span>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="sec manifesto" aria-label="Manifesto">
+  <div class="wrap">
+    <p class="eyebrow mono">02 · Nosso jeito</p>
+    <p id="mani">Carro bom não precisa de enrolação. Procedência checada, preço claro e entrega do jeito que você precisa, em Minas ou no Mato Grosso.</p>
+  </div>
+</section>
+
+<section class="sec" id="rota" aria-labelledby="rota-t">
+  <div class="wrap rota-grid">
+    <div>
+      <p class="eyebrow mono">03 · Rota MG ⇄ MT</p>
+      <h2 class="h2" id="rota-t">Comprou em BH, <span class="blue">roda no MT</span></h2>
+      <p style="color:#a9b7c8;margin-top:1.2rem;max-width:46ch">A Thalão atende os dois estados. Você fecha pelo WhatsApp, a gente cuida da documentação e combina a entrega do carro na sua cidade.</p>
+      <div class="stats">
+        <div class="stat glass"><span class="mono">Distância</span><b><span class="num" data-to="1500">1.500</span> km</b></div>
+        <div class="stat glass"><span class="mono">Estados</span><b>MG · MT</b></div>
+        <div class="stat glass"><span class="mono">Atendimento</span><b>WhatsApp</b></div>
+      </div>
+    </div>
+    <div class="rota-card glass">
+      <svg id="map" viewBox="0 0 520 360" role="img" aria-label="Rota entre Belo Horizonte, Minas Gerais, e Mato Grosso">
+        <g class="grid"></g>
+        <path class="path-bg" d="M110 110 C 200 60, 260 300, 420 250"/>
+        <path class="path" id="rpath" d="M110 110 C 200 60, 260 300, 420 250"/>
+        <circle class="ping" cx="110" cy="110" r="8"/><circle class="node" cx="110" cy="110" r="8"/>
+        <circle class="ping" cx="420" cy="250" r="8" style="animation-delay:1.2s"/><circle class="node" cx="420" cy="250" r="8"/>
+        <text x="66" y="80">MT</text><text class="sub" x="66" y="96">MATO GROSSO</text>
+        <text x="390" y="290">BH</text><text class="sub" x="390" y="306">MINAS GERAIS</text>
+        <g id="mcar"><circle r="7" fill="#fff"/><circle r="16" fill="rgba(92,225,255,.25)"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pq-t" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">04 · Por que a Thalão</p>
+    <h2 class="h2" id="pq-t">Tudo na mesa, <span class="blue">antes</span> de fechar</h2>
+    <div class="bento">
+      <article class="bx glass b1 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Procedência checada</h3>
+        <p>Antes de entrar no pátio, cada carro passa por uma conferência completa. Você recebe tudo por escrito.</p>
+        <ul class="checklist">
+          <li><i>✓</i>Consulta de débitos e restrições</li>
+          <li><i>✓</i>Laudo cautelar disponível</li>
+          <li><i>✓</i>Histórico de revisões quando houver</li>
+          <li><i>✓</i>Documentação pronta para transferência</li>
+        </ul>
+      </article>
+      <article class="bx glass b2 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Financiamento facilitado</h3>
+        <p>Simulação na hora e aprovação com os principais bancos. Entrada do seu jeito.</p>
+      </article>
+      <article class="bx glass b3 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div>
+        <h3>Seu carro na troca</h3>
+        <p>Mande os dados do seu carro e receba uma avaliação sem compromisso.</p>
+      </article>
+      <article class="bx glass b4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Resposta rápida</h3>
+        <p>Fala direto com o dono, sem robô e sem fila.</p>
+      </article>
+      <article class="bx glass b5 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h2l2-6h10l2 6h2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+        <h3>Entrega MG ⇄ MT</h3>
+        <p>Comprou de longe? A gente leva. Combinamos prazo, valor do frete e a entrega com você antes de fechar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="simulador" aria-labelledby="sim-t" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow mono">05 · Simulador</p>
+    <h2 class="h2" id="sim-t" style="margin-bottom:2.4rem">Acelere a <span class="blue">sua parcela</span></h2>
+    <div class="sim glass">
+      <div class="gauge">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <g id="ticks"></g>
+          <path class="arc-bg" d="M60 200 A140 140 0 1 1 340 200"/>
+          <path class="arc" id="garc" d="M60 200 A140 140 0 1 1 340 200"/>
+          <g class="needle" id="needle"><path d="M200 200 L196 196 L200 78 L204 196 Z" fill="#fff"/><circle cx="200" cy="200" r="12" fill="#04060a" stroke="#1fa2ff" stroke-width="3"/></g>
+        </svg>
+        <div class="readout" aria-live="polite"><span class="mono">Parcela estimada</span><b id="parc">R$ 0</b><span class="note" id="parcInfo"></span></div>
+      </div>
+      <div class="ctrl">
+        <div><label for="sv">Valor do carro <output id="svO"></output></label><input type="range" id="sv" min="40000" max="300000" step="1000" value="129900"></div>
+        <div><label for="se">Entrada <output id="seO"></output></label><input type="range" id="se" min="0" max="80" step="5" value="30"></div>
+        <div><label>Prazo</label><div class="seg" role="group" aria-label="Prazo em meses" id="prazo">
+          <button aria-pressed="false" data-m="24">24x</button><button aria-pressed="false" data-m="36">36x</button><button aria-pressed="true" data-m="48">48x</button><button aria-pressed="false" data-m="60">60x</button></div></div>
+        <a class="btn btn-primary" id="simWa" target="_blank" rel="noopener" href="#"><span>Quero essa parcela</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="note">Estimativa com taxa de 1,79% a.m. Valor final depende da análise de crédito do banco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="troca" aria-labelledby="tr-t" style="padding-top:0">
+  <div class="wrap troca">
+    <div>
+      <p class="eyebrow mono">06 · Troca</p>
+      <h2 class="h2" id="tr-t">Seu carro <span class="blue">vale entrada</span></h2>
+      <p style="color:#a9b7c8;margin-top:1.2rem;max-width:44ch">Preencha em 20 segundos. A mensagem já chega pronta no WhatsApp da Thalão, com os dados do seu carro, e você recebe a avaliação por lá.</p>
+    </div>
+    <form class="tf glass" id="tf" novalidate>
+      <label class="field"><span>Marca e modelo</span><input name="modelo" required placeholder="Ex.: VW Gol 1.6" autocomplete="off" maxlength="60"></label>
+      <div class="row2">
+        <label class="field"><span>Ano</span><input name="ano" inputmode="numeric" required placeholder="2019" maxlength="4" pattern="[0-9]{4}"></label>
+        <label class="field"><span>Quilometragem</span><input name="km" inputmode="numeric" required placeholder="65.000" maxlength="9"></label>
+      </div>
+      <label class="field"><span>Interesse</span><select name="interesse"><option>Trocar por um carro da loja</option><option>Só vender meu carro</option><option>Ainda estou pesquisando</option></select></label>
+      <button class="btn btn-primary" type="submit" style="justify-content:center"><span>Enviar para avaliação</span></button>
+      <p class="note" id="tfMsg" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="fin-t">
+  <div class="wrap">
+    <p class="mono" style="margin-bottom:1.6rem">07 · Bora?</p>
+    <h2 class="big" id="fin-t">Bora rodar?</h2>
+    <div class="phones">
+      <a class="phone glass" href="https://wa.me/5531986080646?text=Ol%C3%A1%2C%20Thal%C3%A3o!%20Vim%20pelo%20site." target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span><span><span class="mono">Minas Gerais</span><b>(31) 98608-0646</b></span></a>
+      <a class="phone glass" href="https://wa.me/5566992527474?text=Ol%C3%A1%2C%20Thal%C3%A3o!%20Vim%20pelo%20site." target="_blank" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span><span><span class="mono">Mato Grosso</span><b>(66) 99252-7474</b></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Thalão Veículos · Belo Horizonte, MG</span>
+    <span><a href="https://www.instagram.com/thalaoveiculos/" target="_blank" rel="noopener">@thalaoveiculos</a> · Prévia por RicStudios · veículos e valores ilustrativos</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5531986080646?text=Ol%C3%A1%2C%20Thal%C3%A3o!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<dialog id="car" aria-labelledby="mTitle">
+  <div class="mbox glass">
+    <button class="mclose" aria-label="Fechar" data-close>×</button>
+    <div><div class="stage" id="mStage"></div></div>
+    <div>
+      <span class="tag" id="mTag"></span>
+      <h3 class="h2" id="mTitle" style="font-size:clamp(1.4rem,3vw,2.1rem);margin-top:.8rem"></h3>
+      <p class="ver" id="mVer" style="color:var(--muted)"></p>
+      <ul class="mlist" id="mList"></ul>
+      <div class="price" style="border:0;padding:0"><div><small>À vista</small><strong id="mPrice"></strong><small id="mParc"></small></div></div>
+      <span class="badge-ok">● Procedência verificada · laudo disponível</span>
+      <div style="display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap">
+        <a class="btn btn-primary" id="mWa" target="_blank" rel="noopener"><span>Tenho interesse</span></a>
+        <a class="btn btn-ghost" href="#simulador" data-close id="mSim"><span>Simular parcela</span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+const WA = "5531986080646";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const wa = (msg, n = WA) => `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+const RATE = 0.0179;
+const pmt = (pv, n) => pv <= 0 ? 0 : pv * RATE / (1 - Math.pow(1 + RATE, -n));
+
+/* ---------- inventory (ilustrativo) ---------- */
+const CARS = [
+  { id: 1, t: "picape", m: "Toyota Hilux", v: "SRV 2.8 4x4 Diesel", y: "2021", km: 68000, c: "Automático", f: "Diesel", p: 219900, cor: "Prata" },
+  { id: 2, t: "suv", m: "Jeep Compass", v: "Longitude 1.3 Turbo", y: "2022", km: 41000, c: "Automático", f: "Flex", p: 139900, cor: "Preto" },
+  { id: 3, t: "suv", m: "VW Nivus", v: "Highline 200 TSI", y: "2023", km: 22000, c: "Automático", f: "Flex", p: 119900, cor: "Cinza" },
+  { id: 4, t: "sedan", m: "Honda Civic", v: "Touring 1.5 Turbo", y: "2020", km: 58000, c: "CVT", f: "Gasolina", p: 139500, cor: "Branco" },
+  { id: 5, t: "picape", m: "Fiat Toro", v: "Volcano 2.0 Diesel 4x4", y: "2021", km: 72000, c: "Automático", f: "Diesel", p: 129900, cor: "Vermelho" },
+  { id: 6, t: "sedan", m: "Chevrolet Onix Plus", v: "Premier 1.0 Turbo", y: "2022", km: 35000, c: "Automático", f: "Flex", p: 89900, cor: "Azul" },
+  { id: 7, t: "hatch", m: "VW Polo", v: "GTS 1.4 TSI", y: "2022", km: 29000, c: "Automático", f: "Flex", p: 109900, cor: "Branco" },
+  { id: 8, t: "hatch", m: "Hyundai HB20", v: "Platinum Plus 1.0 TGDI", y: "2023", km: 18000, c: "Automático", f: "Flex", p: 84900, cor: "Prata" },
+];
+const SHAPES = {
+  sedan: { body: "M18 114 L22 96 Q26 86 48 82 L118 74 Q150 50 196 46 L246 46 Q280 48 312 74 L356 80 Q378 84 382 98 L384 114 L334 114 A28 28 0 0 0 278 114 L132 114 A28 28 0 0 0 76 114 Z", win: "M128 74 Q156 54 196 52 L244 52 Q272 54 298 74 Z M214 52 L212 74", w: [104, 306], r: 22, hl: [372, 90], tl: [22, 96] },
+  hatch: { body: "M24 114 L26 92 Q30 72 60 68 Q92 46 150 42 L220 42 Q258 46 290 72 L340 80 Q366 86 370 100 L372 114 L326 114 A26 26 0 0 0 274 114 L124 114 A26 26 0 0 0 72 114 Z", win: "M72 68 Q100 50 150 48 L216 48 Q250 52 276 72 Z M170 48 L168 70", w: [98, 300], r: 20, hl: [360, 92], tl: [26, 88] },
+  suv: { body: "M20 114 L20 78 Q22 58 44 56 L80 54 Q110 30 160 28 L250 28 Q286 30 316 56 L356 64 Q380 70 382 92 L384 114 L336 114 A30 30 0 0 0 276 114 L136 114 A30 30 0 0 0 76 114 Z", win: "M92 54 Q118 36 160 34 L246 34 Q276 36 300 56 Z M190 34 L188 56", w: [106, 306], r: 24, hl: [372, 76], tl: [21, 72] },
+  picape: { body: "M16 114 L16 70 L176 70 L178 40 Q182 28 200 28 L262 28 Q284 30 300 54 L352 62 Q380 68 382 92 L384 114 L338 114 A30 30 0 0 0 278 114 L134 114 A30 30 0 0 0 74 114 Z", win: "M190 64 L192 36 L256 36 Q274 38 288 62 Z M226 36 L226 63", w: [104, 308], r: 24, hl: [374, 74], tl: [17, 76] },
+};
+const carSVG = t => {
+  const s = SHAPES[t];
+  return `<svg class="car-svg" viewBox="0 0 400 150" aria-hidden="true">
+    <path class="beam" d="M${s.hl[0]} ${s.hl[1]} L400 ${s.hl[1] - 26} L400 ${s.hl[1] + 30} Z"/>
+    <path class="b" d="${s.body}"/><path class="w" d="${s.win}"/>
+    ${s.w.map(x => `<circle class="wh" cx="${x}" cy="114" r="${s.r}"/><circle class="rim" cx="${x}" cy="114" r="${s.r * .55}"/>`).join("")}
+    <rect class="hl" x="${s.hl[0] - 6}" y="${s.hl[1] - 2}" width="10" height="4" rx="2"/>
+    <rect class="tl" x="${s.tl[0]}" y="${s.tl[1] - 2}" width="5" height="6" rx="2"/>
+  </svg>`;
+};
+const LBL = { suv: "SUV", picape: "Picape", sedan: "Sedã", hatch: "Hatch" };
+const track = $("#track");
+const render = f => {
+  const list = CARS.filter(c => f === "todos" || c.t === f);
+  track.innerHTML = list.map((c, i) => `
+    <article class="card glass" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.m} ${c.v} ${c.y}, ${brl(c.p)}. Ver detalhes">
+      <div class="top"><span class="tag">${LBL[c.t]}</span><span class="mono">#${String(i + 1).padStart(2, "0")}</span></div>
+      <div class="stage">${carSVG(c.t)}</div>
+      <h3>${c.m}</h3><p class="ver">${c.v}</p>
+      <dl class="specs"><div><dt>Ano</dt><dd>${c.y}</dd></div><div><dt>KM</dt><dd>${(c.km / 1000).toFixed(0)} mil</dd></div><div><dt>Câmbio</dt><dd>${c.c === "Automático" ? "Auto" : c.c}</dd></div></dl>
+      <div class="price"><div><small>À vista</small><strong>${brl(c.p)}</strong><small>ou 48x de ${brl(pmt(c.p * .7, 48))}*</small></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </article>`).join("");
+  $("#count").textContent = CARS.length;
+  bindCards();
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+};
+$$(".chip").forEach(b => b.addEventListener("click", () => {
+  $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (window.gsap && !RM) gsap.to(track, { opacity: 0, y: 20, duration: .25, onComplete: () => { render(b.dataset.f); gsap.to(track, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }); } });
+  else render(b.dataset.f);
+}));
+
+/* ---------- modal ---------- */
+const dlg = $("#car");
+const openCar = id => {
+  const c = CARS.find(x => x.id == id);
+  $("#mStage").innerHTML = carSVG(c.t);
+  $("#mTag").textContent = LBL[c.t];
+  $("#mTitle").textContent = c.m;
+  $("#mVer").textContent = `${c.v} · ${c.y}`;
+  $("#mList").innerHTML = [["Ano", c.y], ["Quilometragem", c.km.toLocaleString("pt-BR") + " km"], ["Câmbio", c.c], ["Combustível", c.f], ["Cor", c.cor], ["Entrega", "BH ou MT"]].map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join("");
+  $("#mPrice").textContent = brl(c.p);
+  $("#mParc").textContent = `ou 48x de ${brl(pmt(c.p * .7, 48))} com 30% de entrada*`;
+  $("#mWa").href = wa(`Olá, Thalão! Tenho interesse no ${c.m} ${c.v} ${c.y} (${brl(c.p)}) que vi no site. Ainda está disponível?`);
+  $("#mSim").onclick = () => { setSim(c.p); };
+  dlg.showModal();
+  if (window.gsap && !RM) gsap.from(".mbox", { y: 40, opacity: 0, scale: .96, duration: .6, ease: "expo.out" });
+};
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+
+/* ---------- cursor + tilt ---------- */
+const cur = $(".cursor");
+const bindCards = () => $$(".card").forEach(card => {
+  card.addEventListener("click", () => openCar(card.dataset.id));
+  card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCar(card.dataset.id); } });
+  card.addEventListener("mouseenter", () => cur.classList.add("big"));
+  card.addEventListener("mouseleave", () => { cur.classList.remove("big"); card.style.transform = ""; });
+  if (!RM) card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+  });
+});
+let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+const spot = $(".spot");
+(function loop() { cx += (mx - cx) * .18; cy += (my - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px)`; spot.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+
+/* ---------- hero road (light trails) ---------- */
+const cv = $("#road"), ctx = cv.getContext("2d");
+let W, H, DPR = Math.min(devicePixelRatio || 1, 2), speed = 1, boost = 0;
+const P = [];
+const resize = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+resize(); addEventListener("resize", resize);
+const spawn = (p = {}) => {
+  const lane = (Math.random() * 2 - 1);
+  p.x = lane * 1.6; p.y = .35 + Math.random() * .5; p.z = 1 + Math.random() * 3;
+  const r = Math.random(); p.c = r < .62 ? "31,162,255" : r < .86 ? "232,244,255" : "255,59,77";
+  p.w = .6 + Math.random() * 1.8; p.px = null; return p;
+};
+for (let i = 0; i < (innerWidth < 700 ? 140 : 260); i++) P.push(spawn());
+P.forEach(p => p.z = Math.random() * 4);
+let last = performance.now();
+const frame = now => {
+  const dt = Math.min((now - last) / 16.7, 3); last = now;
+  ctx.fillStyle = "rgba(4,6,10,.28)"; ctx.fillRect(0, 0, W, H);
+  const vx = W / 2 + (mx / innerWidth - .5) * -60, vy = H * .46 + (my / innerHeight - .5) * -30;
+  speed += ((1 + boost) - speed) * .05; boost *= .94;
+  for (const p of P) {
+    const pz = p.z; p.z -= .012 * speed * dt;
+    if (p.z <= .05) { spawn(p); continue; }
+    const sx = vx + (p.x / p.z) * W * .3, sy = vy + (p.y / p.z) * H * .3;
+    const ox = vx + (p.x / pz) * W * .3, oy = vy + (p.y / pz) * H * .3;
+    if (p.px !== null) {
+      const a = Math.min(1, (4 - p.z) / 3);
+      ctx.strokeStyle = `rgba(${p.c},${a})`; ctx.lineWidth = p.w * (1.2 / p.z);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(sx, sy); ctx.stroke();
+    }
+    p.px = sx;
+  }
+  if (!RM) requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+/* ---------- ticker ---------- */
+const brands = ["TOYOTA", "JEEP", "VOLKSWAGEN", "CHEVROLET", "FIAT", "HONDA", "HYUNDAI", "RAM", "NISSAN"];
+const tk = $("#trk"); tk.innerHTML = Array(4).fill(brands.map(b => `<span>${b}</span><b>✦</b>`).join("")).join("");
+
+/* ---------- clock / open status ---------- */
+const tick = () => {
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const h = d.getHours(), day = d.getDay(), open = day !== 0 && h >= 8 && h < (day === 6 ? 13 : 18);
+  $("#clock").textContent = `${String(h).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} · ${open ? "aberto" : "fechado"}`;
+  $("#opendot").style.background = open ? "#2bff9a" : "#ff3b4d";
+};
+tick(); setInterval(tick, 20000);
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- simulator ---------- */
+const sv = $("#sv"), se = $("#se"); let meses = 48;
+const ticks = $("#ticks");
+for (let i = 0; i <= 24; i++) {
+  const a = (-225 + i * 11.25) * Math.PI / 180, major = i % 4 === 0, r1 = major ? 118 : 124, r2 = 132;
+  ticks.insertAdjacentHTML("beforeend", `<line class="tick ${major ? "major" : ""}" x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * r2}" y2="${200 + Math.sin(a) * r2}"/>`);
+}
+const arc = $("#garc"), arcLen = arc.getTotalLength(); arc.style.strokeDasharray = arcLen;
+let shown = 0;
+const fill = el => el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+const calc = () => {
+  const v = +sv.value, e = +se.value, pv = v * (1 - e / 100), p = pmt(pv, meses);
+  $("#svO").textContent = brl(v); $("#seO").textContent = `${e}% · ${brl(v * e / 100)}`;
+  fill(sv); fill(se);
+  const ratio = Math.min(p / 8000, 1);
+  $("#needle").style.transform = `rotate(${-135 + ratio * 270}deg)`;
+  arc.style.strokeDashoffset = arcLen * (1 - ratio);
+  if (window.gsap && !RM) gsap.to({ v: shown }, { v: p, duration: .8, ease: "power3.out", onUpdate() { $("#parc").textContent = brl(this.targets()[0].v); } });
+  else $("#parc").textContent = brl(p);
+  shown = p;
+  $("#parcInfo").textContent = `${meses}x · financiado ${brl(pv)}`;
+  $("#simWa").href = wa(`Olá, Thalão! Simulei no site: carro de ${brl(v)}, entrada de ${e}% (${brl(v * e / 100)}), ${meses}x de cerca de ${brl(p)}. Pode me ajudar com a aprovação?`);
+};
+const setSim = v => { sv.value = v; calc(); };
+sv.addEventListener("input", calc); se.addEventListener("input", calc);
+$$("#prazo button").forEach(b => b.addEventListener("click", () => { $$("#prazo button").forEach(x => x.setAttribute("aria-pressed", x === b)); meses = +b.dataset.m; calc(); }));
+
+/* ---------- troca form ---------- */
+$("#tf").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), msg = $("#tfMsg");
+  const ano = +d.ano, km = d.km.replace(/\D/g, "");
+  if (!d.modelo.trim() || !(ano >= 1980 && ano <= new Date().getFullYear() + 1) || !km) { msg.textContent = "Confira modelo, ano (4 dígitos) e quilometragem."; return; }
+  msg.textContent = "Abrindo o WhatsApp…";
+  window.open(wa(`Olá, Thalão! Quero avaliar meu carro.\nModelo: ${d.modelo.trim().slice(0, 60)}\nAno: ${ano}\nKM: ${(+km).toLocaleString("pt-BR")}\nInteresse: ${d.interesse}`), "_blank", "noopener");
+});
+
+render("todos"); calc();
+
+/* ---------- motion ---------- */
+const lenis = (!RM && window.Lenis) ? new Lenis({ lerp: .1 }) : null;
+const nav = $("#nav"); let lastY = 0;
+const onScroll = y => { nav.classList.toggle("hide", y > lastY && y > 300); lastY = y; };
+if (!window.gsap) { document.body.classList.remove("loading"); $("#loader").remove(); $$(".reveal").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; }); $$("#mani .w").forEach(w => w.style.opacity = 1); return; }
+gsap.registerPlugin(ScrollTrigger);
+if (lenis) {
+  lenis.on("scroll", e => { ScrollTrigger.update(); onScroll(e.scroll); boost = Math.min(Math.abs(e.velocity) * .08, 5); });
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = a.getAttribute("href"); if (t.length > 1 && $(t)) { e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.4 }); } }));
+} else addEventListener("scroll", () => onScroll(scrollY));
+
+/* split hero */
+$$(".split").forEach(el => { el.innerHTML = [...el.textContent].map(ch => ch === " " ? " " : `<span class="ch">${ch}</span>`).join(""); });
+/* manifesto words */
+const mani = $("#mani"), hlw = ["enrolação.", "procedência", "preço", "claro", "entrega", "Minas", "Mato", "Grosso."];
+mani.innerHTML = mani.textContent.split(" ").map(w => `<span class="w ${hlw.some(h => w.toLowerCase().startsWith(h.toLowerCase().replace(".", ""))) ? "hl" : ""}">${w}</span>`).join(" ");
+
+const intro = () => {
+  const tl = gsap.timeline();
+  tl.from(".hero h1 .ch", { yPercent: 115, rotate: 8, duration: 1.1, ease: "expo.out", stagger: .025 })
+    .from(".reveal-h", { y: 30, opacity: 0, duration: .9, ease: "power3.out", stagger: .08 }, "-=.8")
+    .from(".nav", { y: -80, opacity: 0, duration: .8, ease: "expo.out" }, "-=.9")
+    .to({ n: 0 }, { n: CARS.length, duration: 1.2, ease: "power2.out", onUpdate() { $("#count").textContent = Math.round(this.targets()[0].n); } }, "-=.6");
+};
+if (RM) { $("#loader").remove(); document.body.classList.remove("loading"); }
+else {
+  const paths = $$("#loader .lcar path:not(.beam), #loader .lcar circle");
+  paths.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+  const k = { v: 0 };
+  gsap.timeline({ onComplete() { document.body.classList.remove("loading"); $("#loader").remove(); } })
+    .to(paths, { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut", stagger: .08 })
+    .to(k, { v: 100, duration: 1.4, ease: "power2.in", onUpdate: () => $("#kmh").textContent = String(Math.round(k.v)).padStart(3, "0") }, 0)
+    .to("#loader .beam", { opacity: 1, duration: .15, repeat: 3, yoyo: true }, "-=.2")
+    .to("#loader .lcar", { x: "60vw", duration: .7, ease: "power3.in" })
+    .to("#loader .lcount", { opacity: 0, duration: .3 }, "<")
+    .to("#loader", { clipPath: "inset(0 0 100% 0)", duration: .9, ease: "expo.inOut" }, "-=.2")
+    .add(intro, "-=.6");
+}
+
+/* parallax hero */
+gsap.to(".hero .wrap", { yPercent: -18, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+/* ticker with velocity skew */
+const tkT = gsap.to("#trk", { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
+ScrollTrigger.create({ onUpdate: s => { const v = s.getVelocity(); tkT.timeScale(1 + Math.min(Math.abs(v) / 300, 6)); gsap.to("#trk", { skewX: gsap.utils.clamp(-12, 12, v / -120), duration: .4, overwrite: "auto" }); } });
+
+/* horizontal estoque on desktop */
+const mm = gsap.matchMedia();
+mm.add("(min-width: 901px)", () => {
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#estoque", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => $("#prog").style.width = (s.progress * 100) + "%" } });
+  return () => tw.kill();
+});
+mm.add("(max-width: 900px)", () => { const h = () => $("#prog").style.width = (track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth) * 100) + "%"; track.addEventListener("scroll", h); return () => track.removeEventListener("scroll", h); });
+gsap.from("#estoque .card", { y: 80, opacity: 0, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: "#estoque", start: "top 75%" } });
+
+/* manifesto scrub */
+gsap.to("#mani .w", { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: ".manifesto", start: "top 75%", end: "bottom 45%", scrub: true } });
+
+/* route draw + car along path */
+const rp = $("#rpath"), rl = rp.getTotalLength(); rp.style.strokeDasharray = rl; rp.style.strokeDashoffset = rl;
+const g = $("#map .grid"); for (let i = 0; i <= 520; i += 26) g.insertAdjacentHTML("beforeend", `<line x1="${i}" y1="0" x2="${i}" y2="360"/>`); for (let j = 0; j <= 360; j += 26) g.insertAdjacentHTML("beforeend", `<line x1="0" y1="${j}" x2="520" y2="${j}"/>`);
+const mcar = $("#mcar"), rs = { t: 0 };
+const place = () => { const pt = rp.getPointAtLength(rl * (1 - rs.t)); mcar.setAttribute("transform", `translate(${pt.x},${pt.y})`); };
+place();
+gsap.timeline({ scrollTrigger: { trigger: "#rota", start: "top 70%", end: "bottom 60%", scrub: 1 } })
+  .to(rp, { strokeDashoffset: 0, ease: "none" }, 0)
+  .to(rs, { t: 1, ease: "none", onUpdate: place }, 0);
+$$(".num").forEach(n => gsap.to({ v: 0 }, { v: +n.dataset.to, duration: 2, ease: "power2.out", scrollTrigger: { trigger: n, start: "top 85%" }, onUpdate() { n.textContent = Math.round(this.targets()[0].v).toLocaleString("pt-BR"); } }));
+
+/* reveals */
+$$(".reveal").forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
+gsap.from(".gauge", { rotate: -20, scale: .85, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".sim", start: "top 75%" } });
+gsap.from(".final .big", { yPercent: 40, opacity: 0, scale: .9, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".final", start: "top 75%" } });
+gsap.from(".phone", { y: 40, opacity: 0, stagger: .1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".phones", start: "top 90%" } });
+/* magnetic buttons */
+$$(".btn,.fab").forEach(b => { b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4 }); }); b.addEventListener("mouseleave", () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: "elastic.out(1,.4)" })); });
+addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
