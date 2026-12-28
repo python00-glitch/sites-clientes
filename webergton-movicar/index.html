@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webergton Movicar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday commerce for people who already trust the seller: bright, honest, quick
+   IDEA a showroom turntable: every car presented like the Meoo catalogue, the newest one spinning in 3D on a green stage
+   PICTURE a draggable 3D car on a white-to-green stage, liquid glass price and provenance tags floating over it
+   COLOUR white and #f2f5f3 ground, Movicar green #22d660 fields, deep green #077a33 for text, ink #0c0a1c
+   TYPE Manrope (Movicar's own face) 800 for names and prices, 500 for text
+   LAYOUT laptop: green title, full-width 3D stage, Meoo search bar, 3-col cards breaking out of green blocks; phone: stage 360px, cards stacked, filters in a glass sheet */
+:root{color-scheme:light;--bg:#f2f5f3;--card:#fff;--ink:#0c0a1c;--muted:#5d6470;--line:#e3e8e5;--g:#22d660;--gl:#c9f7d6;--gd:#077a33;--amber:#ffb020;--alert:#c0392b;--warn:#a86b00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.glass{position:relative;isolation:isolate;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 16px -10px rgba(34,214,96,.35),0 12px 32px -12px rgba(12,10,28,.28)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.7) 0%,transparent 28%,transparent 70%,rgba(255,255,255,.35) 100%);mix-blend-mode:soft-light;z-index:-1}
+.glass.dark{background:linear-gradient(150deg,rgba(12,10,28,.72),rgba(12,10,28,.52));border-color:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px -12px rgba(12,10,28,.5)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.94)}.glass.dark{background:rgba(12,10,28,.95)}}
+.nav{position:fixed;top:12px;left:0;right:0;z-index:40;pointer-events:none}
+.nav .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:24px;padding:8px 8px 8px 16px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#05351a;font-style:normal;font-weight:800;font-size:17px}
+.logo b{font-weight:800;font-size:18px;letter-spacing:-.03em}
+.logo span{font-weight:600;color:var(--gd);font-size:18px;letter-spacing:-.03em}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:14px}
+.links a:hover{background:rgba(34,214,96,.15)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:16px;border:0;background:var(--g);color:#05351a;font-weight:800;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;white-space:nowrap}
+.cta svg{width:19px;height:19px;flex:none}
+.cta.shine::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.2s ease-in-out infinite 1.2s}
+@keyframes shine{0%,55%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:16px;border:1.5px solid var(--g);background:#fff;color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer}
+.ghost:hover{background:var(--gl)}
+.hero{padding-top:130px}
+.hero h1{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:800;color:var(--gd);text-wrap:balance;max-width:16ch}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.hrow p{margin:0;max-width:40ch;color:var(--muted);font-size:17px}
+.stage{position:relative;height:clamp(360px,52vw,520px);border-radius:32px;overflow:hidden;background:radial-gradient(70% 60% at 50% 105%,#7ff0a2 0%,#b8f6ca 38%,#e9fbef 68%,#fff 100%);box-shadow:0 1px 0 var(--line)}
+.stage canvas,.stage>.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage>.fallback svg{width:100%;height:100%}
+.grid-floor{position:absolute;inset:auto 0 0 0;height:45%;background:repeating-linear-gradient(90deg,rgba(7,122,51,.08) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(7,122,51,.08) 0 1px,transparent 1px 40px);transform:perspective(500px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000,transparent);pointer-events:none}
+.hud{position:absolute;z-index:2;border-radius:20px;padding:12px 16px}
+.hud.tl{top:18px;left:18px;max-width:min(60%,360px)}
+.hud.tr{top:18px;right:18px}
+.hud.bl{left:18px;bottom:18px}
+.hud.br{right:18px;bottom:18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:10px 14px;pointer-events:none}
+.hud.br svg{width:22px;height:22px;color:var(--gd)}
+.new{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--gd)}
+.new::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(34,214,96,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,214,96,0)}}
+.hud h2{margin:2px 0 0;font-size:clamp(20px,2.4vw,28px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.hud .v{color:var(--gd);font-weight:700;font-size:15px}
+.big{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.off{background:var(--g);color:#05351a;border-radius:9px;padding:2px 8px;font-weight:800;font-size:13px;white-space:nowrap}
+.stamp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:#fff;border:1.5px solid currentColor;width:max-content;max-width:100%;white-space:nowrap}
+.stamp::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-ok{color:var(--gd)}.s-warn{color:var(--warn)}.s-alert{color:var(--alert)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 4px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;min-height:52px;text-align:left}
+.thumbs button[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 3px rgba(34,214,96,.2)}
+.thumbs .t{width:70px;height:40px;border-radius:12px;background:linear-gradient(#fff,var(--gl));overflow:hidden}
+.thumbs .t svg{width:100%;height:100%}
+.thumbs b{display:block;font-size:14px;line-height:1.2}
+.thumbs small{font-size:13px;color:var(--muted)}
+.search{margin-top:28px;background:#fff;border-radius:24px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;box-shadow:0 10px 30px -18px rgba(12,10,28,.25)}
+.field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:16px;padding:0 12px;min-height:50px;background:#fff}
+.field svg{width:18px;height:18px;color:var(--muted);flex:none}
+.field input,.field select{border:0;outline:none;background:none;font-size:16px;min-height:46px;width:100%;appearance:none;cursor:pointer}
+.field:focus-within{border-color:var(--g)}
+.f-q{flex:2 1 240px}
+.f-s{flex:1 1 150px}
+.morebtn{flex:0 0 auto}
+.crumbs{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:30px 0 18px}
+.crumbs nav{display:flex;align-items:center;gap:10px;font-weight:700}
+.crumbs nav a{text-decoration:none}
+.crumbs nav b{color:var(--gd)}
+.crumbs .n{text-align:right;font-size:15px}
+.crumbs .n strong{font-weight:800}
+.crumbs .n small{display:block;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 14px;cursor:pointer;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 22px;padding:30px 0 60px}
+.card{position:relative;background:var(--card);border-radius:28px;padding:0 20px 20px;display:flex;flex-direction:column;gap:12px;text-decoration:none;margin-top:30px;box-shadow:0 1px 0 var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(34,214,96,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(7,122,51,.45)}
+.card:hover::before{opacity:1}
+.pic{position:relative;margin:-30px -4px 0;height:190px}
+.pic .blk{position:absolute;inset:44px 0 0;border-radius:22px;background:linear-gradient(180deg,#9df0b4 0%,var(--gl) 55%,rgba(255,255,255,0) 100%)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic svg{transform:translateX(10px) scale(1.04)}
+.card:hover .wh{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.wh{transform-box:fill-box;transform-origin:center}
+.pic .flag{position:absolute;left:12px;top:54px;z-index:1;font-size:13px;padding:5px 10px;border-radius:12px}
+.pic .pct{position:absolute;right:12px;top:54px;z-index:1}
+.ribbon{position:absolute;inset:auto 10px 6px;z-index:2;text-align:center;font-weight:800;padding:8px;border-radius:14px}
+.sold .pic svg{filter:grayscale(1) opacity(.7)}
+.card h3{margin:0;font-size:21px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.card .ver{color:var(--gd);font-weight:800;font-size:15px;margin-top:2px}
+.card .cat{font-size:13px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;font-size:13px;color:var(--muted)}
+.specs span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.specs svg{width:16px;height:16px;flex:none;color:var(--ink)}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line)}
+.price strong{font-size:26px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.price s{font-size:14px;color:var(--muted);white-space:nowrap}
+.acts{display:grid;gap:4px}
+.acts .ghost{width:100%}
+.acts .lnk{text-align:center;font-weight:800;padding:10px;text-decoration:none}
+.empty{grid-column:1/-1;background:#fff;border-radius:28px;padding:40px;text-align:center;color:var(--muted)}
+.how{background:var(--g);color:#05351a}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,60px);padding-block:clamp(40px,6vw,72px)}
+.how h2{margin:0 0 12px;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.how p{margin:0;max-width:46ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.4);border-radius:24px;padding:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#05351a;color:var(--g);font-weight:800;margin-bottom:12px}
+.steps b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+footer{background:var(--ink);color:#c9cbd6;padding-block:30px 100px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff;font-size:17px}
+footer p{margin:4px 0;max-width:62ch}
+#detail{display:none;padding-top:126px;padding-bottom:120px}
+body.on-detail #list,body.on-detail .how{display:none}
+body.on-detail #detail{display:block}
+.back{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 1px 0 var(--line)}
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-weight:700;flex-wrap:wrap}
+.dhead a.c{text-decoration:none}
+.dhead b{color:var(--gd)}
+.dtitle h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:800;color:var(--gd)}
+.dtitle p{margin:4px 0 20px;font-weight:700}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.panel{background:#fff;border-radius:28px;padding:clamp(16px,2vw,22px)}
+.panel .stage{height:clamp(300px,38vw,430px);border-radius:24px}
+.drow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:16px 4px 4px}
+.drow .specs{grid-template-columns:repeat(3,max-content);gap:8px 18px}
+.acc{border-top:1px solid var(--line);margin-top:14px}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:16px 6px;font-weight:800;color:var(--gd);min-height:52px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary span:last-child{display:flex;align-items:center;gap:10px}
+.acc summary svg{transition:transform .25s}
+.acc[open] summary svg{transform:rotate(180deg)}
+.acc .in{padding:0 6px 14px}
+.rows{background:var(--bg);border-radius:18px;padding:4px 16px;margin-top:10px}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows div:last-child{border:0}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:700;text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.opts li{display:flex;align-items:center;gap:6px;border-radius:12px;background:var(--bg);padding:8px 12px;font-size:15px}
+.opts li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2305351a' stroke-width='2'/%3E%3C/svg%3E") center/100%}
+.side{position:sticky;top:96px;display:grid;gap:14px}
+.side .panel{display:grid;gap:14px}
+.side h2{margin:0;font-size:22px;letter-spacing:-.03em;color:var(--gd)}
+.meter{display:grid;gap:8px;font-size:14px}
+.mrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center}
+.mbar{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:6px;background:var(--g);transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1)}
+.mbar.f i{background:#c9ced6}
+@keyframes grow{from{transform:scaleX(0)}}
+.mrow span:last-child{white-space:nowrap;font-weight:700}
+.sim{display:grid;gap:12px;background:var(--bg);border-radius:20px;padding:16px}
+.sim label{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.sim input[type=range]{width:100%;accent-color:var(--gd);min-height:32px}
+.sim .res{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sim .res b{font-size:30px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim small{font-size:13px;color:var(--muted)}
+.copy{background:none;border:0;font-weight:800;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;border-radius:999px;padding:0 20px 0 16px;min-height:54px;background:var(--gd);color:#fff;box-shadow:0 16px 30px -10px rgba(7,122,51,.6)}
+body.on-detail .fab{display:none}
+.buy{position:fixed;left:8px;right:8px;bottom:8px;z-index:30;display:none;border-radius:24px;padding:10px 10px 10px 18px;align-items:center;justify-content:space-between;gap:10px}
+.buy b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.buy small{font-size:13px;opacity:.8}
+.sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;max-width:520px;margin:0 auto;border-radius:28px;padding:20px;display:grid;gap:16px;max-height:84svh;overflow:auto;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{transform:none}
+.sheet header{display:flex;justify-content:space-between;align-items:center}
+.sheet header b{font-size:22px;letter-spacing:-.03em}
+.sheet .fl{display:grid;gap:8px;font-weight:700;font-size:14px}
+.sheet input[type=range]{width:100%;accent-color:var(--gd)}
+.scrim{position:fixed;inset:0;background:rgba(12,10,28,.3);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+::view-transition-old(car),::view-transition-new(car){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+
+.pre{position:relative;z-index:41;background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:9px 16px}
+.nav{top:50px}
+body.scrolled .nav{top:12px}
+@media (max-width:600px){.pre{font-size:13px}.nav{top:56px}}
+@media (max-width:900px){
+.links{display:none}
+.dgrid,.how .wrap{grid-template-columns:minmax(0,1fr)}
+.side{position:static}
+body.on-detail .buy{display:flex}
+}
+@media (max-width:600px){
+.nav .cta .t{display:none}
+.nav .cta{padding:0 14px}
+.hero{padding-top:124px}
+.hud{padding:10px 12px;border-radius:16px}
+.hud.tl,.hud.tr{top:12px}
+.hud.tl{left:12px}
+.hud.tr{right:12px}
+.hud.bl{left:12px;bottom:12px}
+.hud.br{display:none}
+.hud.tr{display:none}
+#stage{height:440px}
+#hver{display:none}
+.hud h2{font-size:19px}
+.m-only{display:block!important;margin-top:6px}
+.f-s{flex:1 1 calc(50% - 5px)}
+.morebtn{flex:1 1 100%}
+.steps{grid-template-columns:minmax(0,1fr)}
+.drow .specs{grid-template-columns:repeat(2,max-content)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pre">Esta é uma prévia com carros de exemplo.</div>
+<header class="nav"><div class="wrap"><div class="bar glass">
+<a class="logo" href="#vitrine" aria-label="Webergton Movicar, início"><i>W</i><b>webergton</b><span>movicar</span></a>
+<nav class="links"><a href="#vitrine">Carros</a><a href="#como">Como comprar</a></nav>
+<a class="cta wa-gen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="t">Falar no WhatsApp</span></a>
+</div></div></header>
+
+<main id="list">
+<section class="hero"><div class="wrap">
+<div class="hrow"><h1>Seminovos com procedência, abaixo da FIPE</h1><p>Carros vindos da proteção veicular, vendidos direto pelo Webergton. Escolha, chame no WhatsApp e agende a visita.</p></div>
+<div class="stage" id="stage">
+<div class="grid-floor"></div>
+<div class="hud tl glass"><span class="new" id="hnew"></span><h2 id="hname"></h2><div class="v" id="hver"></div><div class="m-only" id="hstamp2" style="display:none"></div></div>
+<div class="hud tr glass" id="hstamp"></div>
+<a class="hud bl glass" id="hprice" style="text-decoration:none"><div class="big" data-tick id="hp"></div><div class="sub"><span class="off" id="hoff"></span><span id="hfipe"></span></div></a>
+<div class="hud br glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Arraste para girar 360°</div>
+</div>
+<div class="thumbs" id="thumbs" aria-label="Chegaram nos últimos dias"></div>
+
+<form class="search" id="search" onsubmit="return false">
+<label class="field f-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Busque modelo, marca ou cor" aria-label="Buscar"></label>
+<label class="field f-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-6.5a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5Z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><select id="body" aria-label="Categoria"><option value="">Categoria</option><option value="hatch">Hatch</option><option value="sedan">Sedã</option><option value="suv">SUV</option><option value="pickup">Picape</option></select></label>
+<label class="field f-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12 12 20l-8-8V4h8Z"/><circle cx="8" cy="8" r="1.5"/></svg><select id="brand" aria-label="Marca"><option value="">Marca</option></select></label>
+<label class="field f-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/></svg><select id="orig" aria-label="Procedência"><option value="">Procedência</option></select></label>
+<button class="ghost morebtn" type="button" id="more">Mais filtros <span id="fcount"></span></button>
+</form>
+
+<div class="crumbs"><nav aria-label="Caminho"><a href="#vitrine">Vitrine</a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><b>Carros disponíveis</b></nav><div class="n"><strong id="count"></strong><small>Carros, fotos e valores de exemplo nesta prévia</small></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+</main>
+
+<section class="how" id="como"><div class="wrap">
+<div><h2>Por que abaixo da FIPE?</h2><p>São carros indenizados pela proteção veicular e revendidos para recuperar o valor pago. Por isso o preço fica abaixo da tabela. O histórico de cada um está escrito no anúncio, sem letra miúda.</p></div>
+<ol class="steps"><li><b>Escolha o carro</b>Veja fotos, ficha técnica, procedência e simule a parcela.</li><li><b>Chame no WhatsApp</b>A mensagem já vai com o carro e a simulação. O Webergton responde direto.</li><li><b>Vistoria e documento</b>Você vê o carro pessoalmente, com laudo cautelar, e a transferência sai na hora.</li></ol>
+</div></section>
+
+<main id="detail" class="wrap"></main>
+
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass" id="sheet" role="dialog" aria-label="Mais filtros">
+<header><b>Mais filtros</b><button class="chip" type="button" id="close">Ver resultados</button></header>
+<label class="fl">Preço até <span id="pmaxv"></span><input id="pmax" type="range" min="40000" max="100000" step="2500"></label>
+<label class="fl">Ano a partir de<select class="chip" id="ymin"><option value="0">Qualquer ano</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option></select></label>
+<div class="fl">Câmbio<div class="chips" id="gear"></div></div>
+<div class="fl">Ordenar por<div class="chips" id="sort"></div></div>
+<button class="ghost" type="button" id="reset">Limpar filtros</button>
+</div>
+
+<a class="cta fab wa-gen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Fale com o Webergton</a>
+<div class="buy glass dark" id="buy"></div>
+
+<footer id="contato"><div class="wrap">
+<div><b>Webergton Movicar</b><p>Venda particular de veículos. Este site não é canal oficial da Movicar Brasil.</p></div>
+<div><p>WhatsApp (31) 99999-0000</p><p>Número, carros, ilustrações e valores desta prévia são exemplos.</p></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const PHONE='5531999990000',TODAY=new Date(2026,11,5),RATE=0.0179;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS={Prata:'#b4bcc4',Branco:'#eef1f3',Preto:'#22262b',Vermelho:'#b8232b',Cinza:'#6a737b',Azul:'#2a5aa6'};
+const ORIG={ok:'Sem sinistro',fu:'Recuperado de furto',sl:'Sinistro leve, reparado',sm:'Sinistro médio, reparado'};
+const OCLS={ok:'s-ok',fu:'s-warn',sl:'s-warn',sm:'s-alert'};
+const ONOTE={ok:'Sem registro de sinistro. Saiu da proteção veicular por troca de associado.',fu:'Furtado e recuperado pela proteção veicular. Documentação regularizada, sem restrição.',sl:'Teve sinistro leve, reparado em funilaria. Estrutura preservada e laudo cautelar aprovado.',sm:'Teve sinistro de média monta com reparo concluído. Laudo cautelar e vistoria disponíveis para consulta.'};
+const BODY={hatch:'Hatch',sedan:'Sedã',suv:'SUV',pickup:'Picape'};
+const cars=[
+{id:'onix-2021',brand:'Chevrolet',model:'Onix',ver:'LT 1.0 Turbo',yf:2021,ym:2022,km:48200,price:62900,fipe:74500,gear:'Automático',fuel:'Flex',doors:4,motor:'1.0 Turbo',cv:116,color:'Prata',plate:'7',body:'hatch',orig:'fu',in:'2026-12-05',opts:['Ar-condicionado','Direção elétrica','Multimídia 8"','Câmera de ré','6 airbags','Wi-Fi nativo'],obs:'Dois donos. Manual e chave reserva.'},
+{id:'strada-2022',brand:'Fiat',model:'Strada',ver:'Freedom 1.3 Cabine Dupla',yf:2022,ym:2022,km:61000,price:79900,fipe:92300,gear:'Manual',fuel:'Flex',doors:4,motor:'1.3 Firefly',cv:109,color:'Branco',plate:'2',body:'pickup',orig:'sl',in:'2026-12-03',opts:['Ar-condicionado','Direção elétrica','Multimídia 7"','Capota marítima'],obs:'Para-choque traseiro substituído.'},
+{id:'hb20s-2020',brand:'Hyundai',model:'HB20S',ver:'Comfort 1.0',yf:2020,ym:2021,km:72500,price:55900,fipe:66100,gear:'Manual',fuel:'Flex',doors:4,motor:'1.0',cv:80,color:'Cinza',plate:'4',body:'sedan',orig:'ok',in:'2026-12-02',opts:['Ar-condicionado','Direção elétrica','Vidros elétricos','Bluetooth'],obs:'Revisões feitas na concessionária.'},
+{id:'renegade-2019',brand:'Jeep',model:'Renegade',ver:'Longitude 1.8',yf:2019,ym:2020,km:88000,price:74900,fipe:87900,gear:'Automático',fuel:'Flex',doors:4,motor:'1.8 E.torQ',cv:139,color:'Preto',plate:'9',body:'suv',orig:'sm',in:'2026-11-29',opts:['Ar digital','Multimídia 8.4"','Rodas 17"','Sensor de estacionamento','Bancos em couro'],obs:'Reparo na lateral direita. Fotos do reparo sob consulta.'},
+{id:'polo-2021',brand:'Volkswagen',model:'Polo',ver:'Highline 200 TSI',yf:2021,ym:2021,km:39800,price:82500,fipe:95700,gear:'Automático',fuel:'Flex',doors:4,motor:'1.0 TSI',cv:128,color:'Vermelho',plate:'5',body:'hatch',orig:'fu',in:'2026-11-27',opts:['Painel digital','Ar digital','Multimídia 8"','Rodas 16"','6 airbags'],obs:'Único dono antes do furto.'},
+{id:'corolla-2019',brand:'Toyota',model:'Corolla',ver:'XEi 2.0',yf:2019,ym:2020,km:95300,price:96900,fipe:112000,gear:'Automático',fuel:'Flex',doors:4,motor:'2.0 Dual VVT-i',cv:154,color:'Branco',plate:'1',body:'sedan',orig:'ok',in:'2026-11-25',status:'Reservado',opts:['Bancos em couro','Ar digital','Multimídia','Câmera de ré','Piloto automático'],obs:'Pneus novos.'},
+{id:'kwid-2022',brand:'Renault',model:'Kwid',ver:'Zen 1.0',yf:2022,ym:2023,km:28400,price:44900,fipe:51800,gear:'Manual',fuel:'Flex',doors:4,motor:'1.0 SCe',cv:71,color:'Azul',plate:'8',body:'hatch',orig:'sl',in:'2026-11-20',opts:['Ar-condicionado','Direção elétrica','Vidros elétricos'],obs:'Retrovisor e farol esquerdo trocados.'},
+{id:'kicks-2020',brand:'Nissan',model:'Kicks',ver:'SV 1.6',yf:2020,ym:2021,km:67900,price:79500,fipe:91400,gear:'Automático',fuel:'Flex',doors:4,motor:'1.6',cv:114,color:'Prata',plate:'3',body:'suv',orig:'fu',in:'2026-11-15',status:'Vendido',opts:['Ar digital','Multimídia 7"','Câmera 360°','Rodas 17"'],obs:''}
+];
+const SH={
+hatch:{low:'M40 152 L38 112 Q40 96 60 92 L300 92 L350 98 Q366 101 368 116 L370 152 Z',cab:'M64 92 L96 62 Q106 54 122 54 L236 54 Q252 54 264 64 L300 92 Z',r:24,bp:188,head:[352,104],tail:[38,102]},
+sedan:{low:'M30 152 L30 116 Q32 100 52 96 L104 94 L298 94 L352 98 Q368 101 370 116 L372 152 Z',cab:'M104 94 L134 62 Q144 54 160 54 L240 54 Q256 54 268 64 L298 94 Z',r:24,bp:202,head:[354,106],tail:[30,106]},
+suv:{low:'M34 154 L34 100 Q36 86 52 84 L304 84 L352 92 Q370 96 370 112 L372 154 Z',cab:'M52 84 L80 46 Q86 40 100 40 L246 40 Q262 40 272 50 L304 84 Z',r:27,bp:170,head:[354,100],tail:[34,94]},
+pickup:{low:'M26 152 L26 100 L178 100 L178 96 L304 96 L354 98 Q370 101 370 116 L372 152 Z',cab:'M178 96 L178 62 Q180 52 192 52 L250 52 Q264 52 274 62 L304 96 Z',r:25,bp:0,head:[354,106],tail:[26,102]}
+};
+const IC={
+ano:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+km:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/>',
+gear:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
+fuel:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M8 8h4"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+door:'<path d="M5 21V8l6-5h8v18Z"/><path d="M14 13h2"/>',
+motor:'<path d="M4 10h3l2-3h6l2 3h3v7h-3l-2 2H9l-2-2H4Z"/><path d="M10 13h4"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>Math.round(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const kmf=n=>n.toLocaleString('pt-BR')+' km';
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const days=c=>Math.round((TODAY-pd(c.in))/864e5);
+const when=c=>{const d=days(c);return d==0?'Chegou hoje':d==1?'Chegou ontem':'Chegou há '+d+' dias'};
+const pct=c=>Math.round((1-c.price/c.fipe)*100);
+const name=c=>c.brand+' '+c.model;
+const stamp=c=>`<span class="stamp ${OCLS[c.orig]}">${ORIG[c.orig]}</span>`;
+const pmt=(p,n)=>{const i=RATE;return p*i/(1-Math.pow(1+i,-n))};
+const wa=(c,extra)=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(c?`Olá Webergton! Tenho interesse no ${name(c)} ${c.ver} ${c.yf}/${c.ym}, ${c.color.toLowerCase()}, anunciado por ${brl(c.price)}.${extra||''}`:'Olá Webergton! Vi a vitrine de carros e queria mais informações.');
+const shade=(h,p)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=p<0?0:255,a=Math.abs(p);r=Math.round(r+(t-r)*a);g=Math.round(g+(t-g)*a);b=Math.round(b+(t-b)*a);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+let uid=0;
+const carSvg=c=>{const k='c'+(uid++),s=SH[c.body],col=COLORS[c.color]||'#999',r=s.r;
+const wheel=x=>`<circle cx="${x}" cy="150" r="${r+5}" fill="#101418"/><g class="wh"><circle cx="${x}" cy="150" r="${r}" fill="#1c2125"/><circle cx="${x}" cy="150" r="${r*.64}" fill="url(#${k}r)"/>${[0,72,144,216,288].map(a=>`<path d="M${x} 150 L${(x+Math.cos(a*Math.PI/180)*r*.58).toFixed(1)} ${(150+Math.sin(a*Math.PI/180)*r*.58).toFixed(1)}" stroke="#6f7980" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cx="${x}" cy="150" r="4.5" fill="#2b3237"/></g>`;
+return `<svg viewBox="10 26 380 160" role="img" aria-label="${esc(name(c)+', '+c.color)}"><defs>
+<linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col,.4)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.5)}"/></linearGradient>
+<linearGradient id="${k}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8edf2"/><stop offset=".45" stop-color="#486672"/><stop offset="1" stop-color="#14232a"/></linearGradient>
+<radialGradient id="${k}r"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#8b949b"/></radialGradient>
+<radialGradient id="${k}sh"><stop offset="0" stop-color="#0c2a18" stop-opacity=".45"/><stop offset="1" stop-color="#0c2a18" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="176" rx="190" ry="11" fill="url(#${k}sh)"/>
+<path d="${s.cab}" fill="url(#${k}w)" stroke="url(#${k}b)" stroke-width="9" stroke-linejoin="round"/>
+${s.bp?`<path d="M${s.bp} ${s.body=='suv'?42:54} L${s.bp} 96" stroke="${shade(col,-.2)}" stroke-width="8"/>`:''}
+<path d="${s.low}" fill="url(#${k}b)"/>
+<path d="M44 ${c.body=='suv'?92:104} L352 ${c.body=='suv'?96:106}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M${c.body=='pickup'?26:34} 140 L370 140 L372 152 L${c.body=='pickup'?26:34} 152 Z" fill="${shade(col,-.6)}" opacity=".55"/>
+<rect x="${s.head[0]}" y="${s.head[1]}" width="16" height="7" rx="3.5" fill="#fffbe6"/><rect x="${s.tail[0]}" y="${s.tail[1]}" width="8" height="11" rx="2" fill="#d42430"/>
+${wheel(100)}${wheel(300)}</svg>`};
+// ticker
+const tick=(el,to,fmt=brl,dur=900)=>{const from=+el.dataset.v||0;el.dataset.v=to;if(RM||from==to){el.textContent=fmt(to);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(2,-10*p);el.textContent=fmt(from+(to-from)*(p==1?1:e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+// filters
+const st={q:'',body:'',brand:'',orig:'',pmax:100000,ymin:0,gear:'',sort:'new'};
+$('#brand').innerHTML+=[...new Set(cars.map(c=>c.brand))].sort().map(b=>`<option>${esc(b)}</option>`).join('');
+$('#orig').innerHTML+=Object.entries(ORIG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const chipset=(el,key,opts)=>{const draw=()=>{el.innerHTML=opts.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${st[key]==v}">${l}</button>`).join('')};draw();el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st[key]=b.dataset.v;draw();renderGrid()};el.redraw=draw};
+chipset($('#gear'),'gear',[['','Todos'],['Manual','Manual'],['Automático','Automático']]);
+chipset($('#sort'),'sort',[['new','Mais recentes'],['pa','Menor preço'],['pd','Maior preço'],['km','Menor km'],['gap','Maior desconto']]);
+$('#pmax').value=st.pmax;
+const list=()=>{const q=st.q.trim().toLowerCase();
+const l=cars.filter(c=>(!q||[c.brand,c.model,c.ver,c.color,c.motor,BODY[c.body]].join(' ').toLowerCase().includes(q))&&(!st.body||c.body==st.body)&&(!st.brand||c.brand==st.brand)&&(!st.orig||c.orig==st.orig)&&c.price<=st.pmax&&c.ym>=st.ymin&&(!st.gear||c.gear==st.gear));
+const f={new:(a,b)=>pd(b.in)-pd(a.in),pa:(a,b)=>a.price-b.price,pd:(a,b)=>b.price-a.price,km:(a,b)=>a.km-b.km,gap:(a,b)=>pct(b)-pct(a)}[st.sort];
+const rank=c=>c.status=='Vendido'?2:c.status?1:0;return l.sort((a,b)=>rank(a)-rank(b)||f(a,b))};
+const card=c=>`<article class="card${c.status=='Vendido'?' sold':''}" data-id="${c.id}">
+<a class="pic" href="#carro-${c.id}" aria-label="Ver ${esc(name(c))}"><span class="blk"></span>${carSvg(c)}
+${days(c)<=7&&!c.status?`<span class="flag glass new">${when(c)}</span>`:''}<span class="pct off">-${pct(c)}% FIPE</span>
+${c.status?`<span class="ribbon glass dark">${esc(c.status)}</span>`:''}</a>
+<div><h3>${esc(name(c))}</h3><div class="ver">${esc(c.ver)}</div><div class="cat">${BODY[c.body]} | ${ORIG[c.orig]}</div></div>
+<div class="specs"><span>${icon('ano')}${c.yf}/${String(c.ym).slice(2)}</span><span>${icon('km')}${Math.round(c.km/1000)} mil km</span><span>${icon('gear')}${c.gear=='Manual'?'Manual':'Auto'}</span><span>${icon('fuel')}${c.fuel}</span><span>${icon('door')}${c.doors} portas</span><span>${icon('motor')}${esc(c.motor.split(' ')[0])}</span></div>
+<div class="price"><strong>${brl(c.price)}</strong><s>FIPE ${brl(c.fipe)}</s></div>
+<div class="acts">${c.status=='Vendido'?'':`<a class="ghost" href="${wa(c)}" target="_blank" rel="noopener">Tenho interesse</a>`}<a class="lnk" href="#carro-${c.id}">Ver carro</a></div></article>`;
+const nf=()=>[st.pmax<100000,st.ymin>0,st.gear].filter(Boolean).length;
+const renderGrid=()=>{const l=list();$('#pmaxv').textContent=st.pmax>=100000?'qualquer valor':brl(st.pmax);
+const av=l.filter(c=>!c.status).length;$('#count').textContent=av==1?'1 carro disponível':av+' carros disponíveis';
+$('#fcount').textContent=nf()?'('+nf()+')':'';
+$('#grid').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><p>Nenhum carro com esses filtros. Amplie a faixa de preço ou limpe os filtros.</p><button class="ghost" type="button" data-reset>Limpar filtros</button></div>`};
+const resetAll=()=>{Object.assign(st,{q:'',body:'',brand:'',orig:'',pmax:100000,ymin:0,gear:''});['q','body','brand','orig'].forEach(i=>$('#'+i).value='');$('#pmax').value=100000;$('#ymin').value='0';$('#gear').redraw();renderGrid()};
+$('#grid').addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll();const a=e.target.closest('a[href^="#carro-"]');if(a&&document.startViewTransition){const p=a.closest('.card').querySelector('.pic');p.style.viewTransitionName='car'}});
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+['q','body','brand','orig'].forEach(i=>$('#'+i).addEventListener('input',e=>{st[i]=e.target.value;renderGrid()}));
+$('#pmax').oninput=e=>{st.pmax=+e.target.value;renderGrid()};
+$('#ymin').onchange=e=>{st.ymin=+e.target.value;renderGrid()};
+const sheet=o=>{$('#sheet').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
+$('#more').onclick=()=>sheet(true);$('#close').onclick=()=>sheet(false);$('#scrim').onclick=()=>sheet(false);$('#reset').onclick=resetAll;
+document.addEventListener('keydown',e=>{if(e.key=='Escape')sheet(false)});
+// 3D showroom
+const V={};
+const parse=d=>{const sh=new THREE.Shape(),t=d.match(/[MLQZ]|-?\d+\.?\d*/g);let i=0;const X=v=>+v-200,Y=v=>150-v;
+while(i<t.length){const c=t[i++];if(c=='M'){sh.moveTo(X(t[i]),Y(t[i+1]));i+=2}else if(c=='L'){sh.lineTo(X(t[i]),Y(t[i+1]));i+=2}else if(c=='Q'){sh.quadraticCurveTo(X(t[i]),Y(t[i+1]),X(t[i+2]),Y(t[i+3]));i+=4}}return sh};
+const init3D=()=>{if(!window.THREE)return false;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return false}
+R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setClearColor(0,0);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,100);
+const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();
+es.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({color:0x7a7d80,side:THREE.BackSide})));
+[[0,9,0,10,10,3],[-9,4,4,5,7,2],[9,3,-4,5,7,1.6]].forEach(([x,y,z,w,h,k])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
+const gp=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshBasicMaterial({color:0x8d918f}));gp.rotation.x=-Math.PI/2;gp.position.y=-2;es.add(gp);
+S.environment=pm.fromScene(es,.04).texture;
+S.add(new THREE.HemisphereLight(0xffffff,0xb8c4bd,.4));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(3,6,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;const sc=sun.shadow.camera;sc.left=sc.bottom=-4;sc.right=sc.top=4;sc.near=1;sc.far=20;sun.shadow.bias=-.0005;S.add(sun);
+const rim=new THREE.DirectionalLight(0x7dffa6,.55);rim.position.set(-4,2,-4);S.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-.24;floor.receiveShadow=true;S.add(floor);
+const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d'),rg=g.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(6,40,20,.55)');rg.addColorStop(1,'rgba(6,40,20,0)');g.fillStyle=rg;g.fillRect(0,0,128,128);
+const blob=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));blob.rotation.x=-Math.PI/2;blob.position.y=-.235;S.add(blob);
+const turn=new THREE.Group();S.add(turn);
+Object.assign(V,{R,S,C,turn,blob,rotY:-.6,vel:0,drag:false,idle:0,drive:0,car:null,wheels:[],host:null,visible:true,dirty:true});
+const el=R.domElement;el.setAttribute('aria-label','Carro em 3D. Arraste para girar.');el.setAttribute('role','img');
+let lx=0;el.addEventListener('pointerdown',e=>{V.drag=true;lx=e.clientX;V.vel=0;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!V.drag)return;const dx=e.clientX-lx;lx=e.clientX;V.rotY+=dx*.008;V.vel=dx*.008;V.idle=0;V.dirty=true});
+['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{V.drag=false}));
+el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){V.rotY-=.2;V.dirty=true}if(e.key=='ArrowRight'){V.rotY+=.2;V.dirty=true}});
+const ro=new ResizeObserver(()=>resize3D());V.ro=ro;
+const io=new IntersectionObserver(es=>{V.visible=es[0].isIntersecting});V.io=io;
+let last=performance.now();
+const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;if(!V.visible||!V.host)return;
+let moving=false;
+if(!V.drag){if(Math.abs(V.vel)>.0005){V.rotY+=V.vel;V.vel*=.92;moving=true}else{V.idle+=dt;if(!RM&&V.idle>1.5){V.rotY+=dt*.28;moving=true}}}
+if(V.drive>0){V.drive=Math.max(0,V.drive-dt/1.1);const e=Math.pow(V.drive,3);const x=-6*e;if(V.car)V.car.position.x=x;V.wheels.forEach(w=>w.rotation.z=x/0.24);V.blob.position.x=x;moving=true}
+if(moving||V.dirty){V.turn.rotation.y=V.rotY;R.render(S,C);V.dirty=false}};
+requestAnimationFrame(loop);return true};
+const resize3D=()=>{if(!V.host)return;const w=V.host.clientWidth,h=V.host.clientHeight;if(!w||!h)return;V.R.setSize(w,h,false);V.C.aspect=w/h;const narrow=w/h<1.2;V.C.fov=narrow?34:24;V.C.position.set(0,1.55,narrow?9:8.2);V.C.lookAt(0,narrow?1.05:.35,0);V.C.updateProjectionMatrix();V.dirty=true};
+const mountStage=host=>{if(!V.R){host.querySelector('.fallback')||host.querySelector('.grid-floor').insertAdjacentHTML('afterend',`<div class="fallback">${carSvg(V.cur)}</div>`);return}
+if(V.host)V.ro.unobserve(V.host),V.io.unobserve(V.host);V.host=host;host.querySelector('.grid-floor').after(V.R.domElement);V.ro.observe(host);V.io.observe(host);resize3D()};
+const build3D=c=>{V.cur=c;if(!V.R){document.querySelectorAll('.stage .fallback').forEach(f=>f.innerHTML=carSvg(c));return}
+if(V.car){V.turn.remove(V.car);V.car.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+const s=SH[c.body],D=150,g=new THREE.Group(),col=new THREE.Color(COLORS[c.color]).convertSRGBToLinear();
+const paint=new THREE.MeshPhysicalMaterial({color:col,metalness:.55,roughness:.38,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.9});
+const glass=new THREE.MeshPhysicalMaterial({color:0x06100f,metalness:.2,roughness:.05,clearcoat:1,envMapIntensity:.55});
+const dark=new THREE.MeshStandardMaterial({color:0x111518,roughness:.7});
+const ext=(d,depth,bev,mat)=>{const geo=new THREE.ExtrudeGeometry(parse(d),{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.8,bevelSegments:5,curveSegments:24});geo.translate(0,0,-depth/2);const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;g.add(m);return m};
+const lowM=ext(s.low,D,10,paint);lowM.geometry.computeBoundingBox();const bb=lowM.geometry.boundingBox;ext(s.cab,D-34,7,glass);
+if(s.bp){const top=Y=>150-Y;const b=new THREE.Mesh(new THREE.BoxGeometry(9,top(c.body=='suv'?42:56)-top(96),D-16),paint);b.position.set(s.bp-200,(top(c.body=='suv'?42:56)+top(96))/2,0);g.add(b)}
+const sill=new THREE.Mesh(new THREE.BoxGeometry(330,10,D+20),dark);sill.position.set(-1,3,0);g.add(sill);
+const lamp=(x,y,z,col,w,h)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,30),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.9}));m.position.set(x,150-y,z);g.add(m)};
+[1,-1].forEach(sd=>{lamp(bb.max.x-3,s.head[1]+4,sd*(D/2-18),0xfff6d8,10,8);lamp(bb.min.x+3,s.tail[1]+5,sd*(D/2-18),0xd42430,8,11)});
+V.wheels=[];const tire=new THREE.CylinderGeometry(s.r,s.r,24,40),rim=new THREE.CylinderGeometry(s.r*.64,s.r*.64,25,24),arch=new THREE.CylinderGeometry(s.r+6,s.r+6,2,40);[tire,rim,arch].forEach(q=>q.rotateX(Math.PI/2));
+const rimM=new THREE.MeshStandardMaterial({color:0xc8cdd2,metalness:1,roughness:.25});const tireM=new THREE.MeshStandardMaterial({color:0x15181b,roughness:.85});
+[-100,100].forEach(x=>[1,-1].forEach(sd=>{const a=new THREE.Mesh(arch,dark);a.position.set(x,0,sd*(D/2+10.2));g.add(a);
+const w=new THREE.Group();const t=new THREE.Mesh(tire,tireM);t.castShadow=true;const rm=new THREE.Mesh(rim,rimM);w.add(t,rm);
+for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(s.r*1.1,5,4),rimM);sp.rotation.z=i*Math.PI/5*2;sp.position.z=sd*12.6;w.add(sp)}
+w.position.set(x,0,sd*(D/2+1));g.add(w);V.wheels.push(w)}));
+g.scale.setScalar(.01);g.position.y=s.r*.01-.24;V.car=g;V.turn.add(g);
+V.drive=RM?0:1;V.dirty=true};
+// hero
+const recent=cars.filter(c=>!c.status).sort((a,b)=>pd(b.in)-pd(a.in));
+let hero=recent[0];
+const renderHero=()=>{const c=hero;$('#hnew').textContent=when(c);$('#hname').textContent=name(c);$('#hver').textContent=c.ver+', '+c.yf+'/'+c.ym+', '+kmf(c.km);
+$('#hstamp').innerHTML=stamp(c);$('#hstamp2').innerHTML=stamp(c);$('#hprice').href='#carro-'+c.id;tick($('#hp'),c.price);$('#hoff').textContent='-'+pct(c)+'% FIPE';$('#hfipe').textContent='Tabela '+brl(c.fipe);
+$('#thumbs').innerHTML=recent.slice(0,6).map(r=>`<button type="button" data-id="${r.id}" aria-pressed="${r==c}"><span class="t">${carSvg(r)}</span><span><b>${esc(name(r))}</b><small>${brl(r.price)}</small></span></button>`).join('');build3D(c)};
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;hero=cars.find(c=>c.id==b.dataset.id);renderHero()};
+// detail
+const renderDetail=c=>{
+const max=Math.max(c.price,c.fipe),rows=[['Marca',c.brand],['Modelo',c.model+' '+c.ver],['Carroceria',BODY[c.body]],['Ano fabricação/modelo',c.yf+'/'+c.ym],['Quilometragem',kmf(c.km)],['Motor',c.motor],['Potência',c.cv+' cv'],['Câmbio',c.gear],['Combustível',c.fuel],['Portas',c.doors],['Lugares',c.body=='pickup'?5:5],['Cor',c.color],['Final da placa',c.plate],['Na vitrine desde',pd(c.in).toLocaleDateString('pt-BR')]];
+const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+$('#detail').innerHTML=`<div class="dhead"><a class="back" href="#vitrine" aria-label="Voltar para a vitrine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></a><a class="c" href="#vitrine">Carros disponíveis</a><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><b>${esc(name(c))}</b></div>
+<div class="dtitle"><h1>${esc(name(c))}</h1><p>${esc(c.ver)}</p></div>
+<div class="dgrid"><div class="panel"><div class="stage" id="dstage" style="view-transition-name:car"><div class="grid-floor"></div>
+<div class="hud tl glass"><span class="new">${c.status?esc(c.status):when(c)}</span></div><div class="hud tr glass">${stamp(c)}</div>
+<div class="hud br glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Arraste para girar 360°</div></div>
+<div class="drow"><div><b>${BODY[c.body]}</b><div class="specs">${[['ano',c.yf+'/'+c.ym],['km',kmf(c.km)],['gear',c.gear],['fuel',c.fuel],['door',c.doors+' portas'],['motor',c.motor+', '+c.cv+' cv']].map(([k,v])=>`<span>${icon(k)}${esc(v)}</span>`).join('')}</div></div><div style="text-align:right"><span style="display:inline-block;width:26px;height:26px;border-radius:50%;background:${COLORS[c.color]};box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)"></span><div style="font-size:13px;color:var(--muted);margin-top:4px">${esc(c.color)}</div></div></div>
+<details class="acc" open><summary><span>Procedência</span><span>${chev}</span></summary><div class="in">${stamp(c)}<p>${ONOTE[c.orig]}${c.obs?' '+esc(c.obs):''}</p></div></details>
+<details class="acc" open><summary><span>Ficha técnica</span><span>${rows.length} ${chev}</span></summary><div class="in"><label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="fq" type="search" placeholder="Pesquise por um item" aria-label="Pesquisar na ficha técnica"></label><dl class="rows" id="rows">${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div></details>
+<details class="acc"><summary><span>Opcionais</span><span>${c.opts.length} ${chev}</span></summary><div class="in"><ul class="opts">${c.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div></details>
+</div>
+<aside class="side"><div class="panel"><h2>${c.status=='Vendido'?'Este carro já foi vendido':'Valor à vista'}</h2><div class="big" id="dp">${brl(0)}</div>
+<div><span class="off">-${pct(c)}% FIPE</span> <b>economia de ${brl(c.fipe-c.price)}</b></div>
+<div class="meter"><div class="mrow"><span>Este carro</span><span class="mbar"><i style="width:${c.price/max*100}%"></i></span><span>${brl(c.price)}</span></div><div class="mrow"><span>FIPE</span><span class="mbar f"><i style="width:${c.fipe/max*100}%"></i></span><span>${brl(c.fipe)}</span></div></div>
+${c.status=='Vendido'?`<a class="ghost" href="#vitrine">Ver carros disponíveis</a>`:`<div class="sim"><label for="ent">Entrada <span id="entv"></span></label><input id="ent" type="range" min="0" max="${Math.round(c.price*.7)}" step="500" value="${Math.round(c.price*.3/500)*500}">
+<div class="fl" style="font-weight:700;font-size:14px">Prazo<div class="chips" id="prz"></div></div>
+<div class="res"><b id="parc"></b><span id="parcn"></span></div><small>Simulação ilustrativa com taxa de 1,79% ao mês, sujeita a análise de crédito.</small></div>
+<a class="cta shine" id="dwa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Tenho interesse</a>`}
+<button class="copy" type="button" id="cp">Copiar link deste carro</button></div></aside></div>`;
+$('#buy').innerHTML=`<div><b>${brl(c.price)}</b><small>${esc(name(c))} ${c.yf}/${c.ym}</small></div>${c.status=='Vendido'?'<a class="cta" href="#vitrine">Ver outros</a>':`<a class="cta" id="bwa" href="${wa(c)}" target="_blank" rel="noopener">Tenho interesse</a>`}`;
+tick($('#dp'),c.price,brl,1100);
+$('#fq').oninput=e=>{const q=e.target.value.toLowerCase();[...$('#rows').children].forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
+$('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copiado'}catch(_){e.target.textContent=location.href}};
+if(c.status!='Vendido'){let n=48;const ent=$('#ent');
+const upd=()=>{const e=+ent.value,p=pmt(c.price-e,n);$('#entv').textContent=brl(e);tick($('#parc'),p,v=>brl(v),500);$('#parcn').textContent=n+'x';
+const extra=` Simulei entrada de ${brl(e)} em ${n}x de cerca de ${brl(p)}.`;$('#dwa').href=wa(c,extra);$('#bwa').href=wa(c,extra)};
+const pz=$('#prz');const drawP=()=>{pz.innerHTML=[24,36,48,60].map(v=>`<button type="button" class="chip" aria-pressed="${v==n}" data-v="${v}">${v}x</button>`).join('')};drawP();
+pz.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;n=+b.dataset.v;drawP();upd()};ent.oninput=upd;upd()}
+mountStage($('#dstage'));build3D(c)};
+// routing
+const route=()=>{const h=location.hash.slice(1),c=h.startsWith('carro-')&&cars.find(x=>x.id==h.slice(6));
+document.querySelectorAll('.pic').forEach(p=>p.style.viewTransitionName='');
+document.body.classList.toggle('on-detail',!!c);
+if(c){renderDetail(c);document.title=name(c)+' | Webergton Movicar';window.scrollTo(0,0)}
+else{document.title='Webergton Movicar';if(!V.R||(V.host&&V.host.id!='stage')){mountStage($('#stage'));build3D(hero)}if(h=='como'||h=='contato')$('#'+h).scrollIntoView()}};
+const go=()=>{if(document.startViewTransition&&!RM)document.startViewTransition(route);else route()};
+window.addEventListener('hashchange',go);
+const sc=()=>document.body.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+document.querySelectorAll('.wa-gen').forEach(a=>a.href=wa());
+const ok=init3D();V.cur=hero;mountStage($('#stage'));
+renderHero();renderGrid();route();
+if(!ok)document.querySelectorAll('.hud.br').forEach(h=>h.style.display='none');
+}
+</script>
+</body>
+</html>
