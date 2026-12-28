@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tô Aqui Bar & Conveniência · Música ao vivo em Sarzedo</title>
+  <meta name="description" content="Tô Aqui Bar & Conveniência, no Centro de Sarzedo-MG. Cerveja gelada, porções, caldos e música ao vivo: rock, anos 80, forró e sertanejo. Veja a agenda de shows e reserve sua mesa.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-src https://www.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="img/ig/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Tilt+Neon&family=Neonderthaw&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- TOPO -->
+  <header class="top" id="top">
+    <div class="top__in">
+      <a class="brand" href="#" aria-label="Tô Aqui Bar, início">
+        <img src="img/ig/logo.jpg" alt="" width="54" height="54">
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#agenda">Agenda</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#casa">A casa</a>
+        <a href="#visite">Visite</a>
+      </nav>
+      <a class="neon-cta" data-wa="Olá! Vim pelo site do Tô Aqui Bar.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9 9.2c0 3 2.6 5.6 5.6 5.6l1.1-1.4-1.8-1-.9.8a4 4 0 0 1-2.4-2.4l.8-.9-1-1.8z"/></svg>
+        <span>Chame no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-t">
+      <img class="hero__bg" src="img/stock/palco.jpg" alt="" fetchpriority="high">
+      <!-- Placa 3D pendurada no topo -->
+      <div class="hero__stage" id="stage">
+        <canvas id="sign" aria-label="Placa de neon do Tô Aqui Bar pendurada no topo do site" role="img"></canvas>
+        <div class="sign-fallback" aria-hidden="true"><span>Tô Aqui</span><small>Bar &amp; Conveniência</small></div>
+      </div>
+
+      <div class="hero__in wrap">
+        <h1 id="hero-t" class="hero__title">
+          <span class="line">Cerveja gelada.</span>
+          <span class="line">Som alto.</span>
+          <span class="line line--blackletter">Gente boa.</span>
+        </h1>
+        <div class="hero__side">
+          <p class="kicker"><span class="rune" aria-hidden="true">ᛟ</span> Centro · Sarzedo-MG</p>
+          <p class="lead">Bar e conveniência com música ao vivo, porções e caldos. Sábado é dia de rock, mas a casa é de todo mundo.</p>
+          <div class="hero__cta">
+            <a class="btn btn--amber btn--lg" href="#agenda">Ver a agenda
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" data-wa="Olá! Quero reservar uma mesa no Tô Aqui Bar.">Reservar mesa</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximo show (preenchido pelo script) -->
+      <a class="ticket wrap" href="#agenda" id="next-show" hidden>
+        <span class="ticket__k">Próximo show</span>
+        <span class="ticket__date" id="next-date"></span>
+        <span class="ticket__title" id="next-title"></span>
+        <span class="ticket__meta" id="next-meta"></span>
+        <span class="ticket__go" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <!-- QUATRO LUZES DA CASA -->
+    <section class="lights wrap" aria-label="O que tem no Tô Aqui">
+      <article class="light reveal" data-tone="amber">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 18h26v34a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/><path d="M42 26h5a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-5"/><path d="M14 18c0-5 4-8 8-7 2-4 9-4 11 0 4-1 9 2 9 7"/><path d="M24 28v20M34 28v20"/></svg>
+        <h3>Trincando</h3>
+        <p>Cerveja estalando de gelada, do balde ao copo.</p>
+      </article>
+      <article class="light reveal" data-tone="pink">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8l12 12-4 4-12-12z"/><path d="M42 22L30 34"/><path d="M28 30c-6-4-14-2-16 4-2 5 1 8 0 12-1 4 2 8 6 8s7-3 8-7c4-1 7-4 7-8 0-3-2-6-5-9z"/><circle cx="22" cy="42" r="3"/></svg>
+        <h3>Palco aceso</h3>
+        <p>Banda ao vivo e DJ nas noites de fim de semana.</p>
+      </article>
+      <article class="light reveal" data-tone="blue">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32h48a24 18 0 0 1-48 0z"/><path d="M20 54h24"/><path d="M24 22c-3-3 3-6 0-10M32 22c-3-3 3-6 0-10M40 22c-3-3 3-6 0-10"/></svg>
+        <h3>Caldo quente</h3>
+        <p>Porções e caldos saindo da cozinha a noite toda.</p>
+      </article>
+      <article class="light reveal" data-tone="violet">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 22h40l-4 32H16z"/><path d="M24 22v-6a8 8 0 0 1 16 0v6"/><path d="M26 34h12"/></svg>
+        <h3>Conveniência</h3>
+        <p>Gelo, carvão e bebida pra levar, sem sair do rolê.</p>
+      </article>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="section wrap" id="agenda" aria-labelledby="agenda-t">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="rune" aria-hidden="true">ᚱ</span> Quem toca</p>
+        <h2 id="agenda-t">A agenda da casa</h2>
+        <p>Toque em uma noite para ver o cartaz, o horário e o couvert. Reserve a mesa direto pelo WhatsApp.</p>
+      </header>
+
+      <div class="filters reveal" role="group" aria-label="Filtrar por estilo" id="filters"></div>
+
+      <div class="agenda reveal">
+        <div class="cal" id="cal">
+          <div class="cal__head">
+            <button class="cal__nav" type="button" id="cal-prev" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <h3 class="cal__month" id="cal-month" aria-live="polite"></h3>
+            <button class="cal__nav" type="button" id="cal-next" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="cal__wd" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <div class="cal__grid" id="cal-grid" role="grid"></div>
+          <p class="cal__note" id="cal-note"></p>
+        </div>
+
+        <div class="lineup">
+          <h3 class="lineup__t" id="lineup-t">Neste mês</h3>
+          <ol class="lineup__list" id="lineup"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto wrap reveal" aria-label="Sobre o Tô Aqui">
+      <p class="manifesto__big">Aqui o som é <em>alto</em>, a cerveja é <em>gelada</em> e a mesa é <em>de todo mundo</em>.</p>
+      <p class="manifesto__small">Do rock cover de sábado ao forró, do sertanejo à noite anos 80: no Tô Aqui cada noite tem sua trilha, e o clima é sempre o mesmo. Chegou, puxou a cadeira, tá em casa.</p>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="section wrap" id="cardapio" aria-labelledby="menu-t">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="rune" aria-hidden="true">ᚠ</span> Pra beber e beliscar</p>
+        <h2 id="menu-t">Cardápio de taverna</h2>
+        <p>O essencial bem feito. Preços e novidades do dia direto no WhatsApp.</p>
+      </header>
+
+      <div class="menu">
+        <article class="menu__card menu__card--feature reveal">
+          <img src="img/stock/cerveja.jpg" alt="Copo de cerveja gelada com espuma" loading="lazy">
+          <div class="menu__body">
+            <span class="badge badge--amber">Promoção da casa</span>
+            <h3>Baldinho de Brahma</h3>
+            <p>5 latinhas trincando no gelo.</p>
+            <p class="price"><small>R$</small>35<small>,00</small></p>
+          </div>
+        </article>
+        <article class="menu__card reveal">
+          <img src="img/stock/mesa-caneca.jpg" alt="Tábua de petiscos e caneca de cerveja" loading="lazy">
+          <div class="menu__body"><h3>Porções</h3><p>Pra dividir com a mesa enquanto a banda passa o som.</p><p class="price price--ask">Consulte</p></div>
+        </article>
+        <article class="menu__card reveal">
+          <img src="img/stock/petisco.jpg" alt="Prato de petiscos com molho e cerveja" loading="lazy">
+          <div class="menu__body"><h3>Caldos</h3><p>Caldos quentinhos, perfeitos pras noites de forró.</p><p class="price price--ask">Consulte</p></div>
+        </article>
+        <article class="menu__card reveal">
+          <img src="img/ig/drink.jpg" alt="Drink azul servido no Tô Aqui Bar" loading="lazy">
+          <div class="menu__body"><h3>Drinks</h3><p>Novidades no balcão, como o drink da Busca Brisa.</p><p class="price price--ask">Consulte</p></div>
+        </article>
+        <article class="menu__card menu__card--wide reveal">
+          <div class="menu__body">
+            <span class="badge">Conveniência</span>
+            <h3>Passou, levou</h3>
+            <p>O Tô Aqui também é conveniência. Chame no WhatsApp e veja o que tem gelado pra levar.</p>
+            <a class="btn btn--ghost btn--sm" data-wa="Olá! O que tem na conveniência hoje?">Perguntar no WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- A CASA -->
+    <section class="section wrap" id="casa" aria-labelledby="casa-t">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="rune" aria-hidden="true">ᛉ</span> A casa</p>
+        <h2 id="casa-t">Quem chega, fica</h2>
+        <p>Noites de rock, galera reunida e até as caveiras de Halloween. É assim no Tô Aqui.</p>
+      </header>
+      <div class="gallery">
+        <figure class="gallery__item gallery__item--tall reveal"><img src="img/ig/cartaz-rock.jpg" alt="Cartaz do show de rock com Jacke Ruas e Mauro Malkavian" loading="lazy"></figure>
+        <figure class="gallery__item gallery__item--wide reveal"><img src="img/ig/galera.jpg" alt="Galera reunida no Tô Aqui Bar" loading="lazy"></figure>
+        <figure class="gallery__item reveal"><img src="img/ig/clientes.jpg" alt="Clientes fazendo o sinal do rock no bar" loading="lazy"></figure>
+        <figure class="gallery__item reveal"><img src="img/ig/caveiras.jpg" alt="Decoração de Halloween com esqueletos" loading="lazy"></figure>
+        <figure class="gallery__item gallery__item--wide reveal"><img src="img/stock/maos-show.jpg" alt="Mãos para o alto em show iluminado" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ANIVERSÁRIO -->
+    <section class="section wrap" aria-labelledby="niver-t">
+      <div class="band reveal">
+        <img src="img/stock/bateria-vermelha.jpg" alt="" loading="lazy">
+        <div class="band__body">
+          <p class="kicker"><span class="rune" aria-hidden="true">ᛒ</span> Aniversário e grupos</p>
+          <h2 id="niver-t">Seu aniversário <span class="blackletter">com trilha sonora</span></h2>
+          <p>Junte a galera numa noite de show. A gente separa as mesas e você só se preocupa em cantar junto.</p>
+          <div class="hero__cta">
+            <a class="btn btn--amber btn--lg" data-wa="Olá! Quero comemorar meu aniversário no Tô Aqui Bar. Pode me passar as informações?">Reservar aniversário</a>
+            <a class="btn btn--ghost btn--lg" href="#agenda">Escolher a noite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section wrap" aria-labelledby="faq-t">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="rune" aria-hidden="true">ᚨ</span> Antes de vir</p>
+        <h2 id="faq-t">Perguntas frequentes</h2>
+      </header>
+      <div class="faq reveal">
+        <details><summary>Tem couvert artístico?</summary><p>Nas noites de show pode ter couvert, que aparece no cartaz de cada apresentação na agenda (nas últimas noites de rock e anos 80 foi R$ 5,00).</p></details>
+        <details><summary>Como reservo uma mesa?</summary><p>Pelo WhatsApp (31) 98243-6230. Diga o dia, o horário e quantas pessoas.</p></details>
+        <details><summary>Quais os dias e horários?</summary><p>Os shows começam por volta das 20h. Para saber os horários de funcionamento do dia, chame no WhatsApp.</p></details>
+        <details><summary>Posso comemorar aniversário aí?</summary><p>Pode e deve! Chame no WhatsApp para combinar as mesas para o seu grupo.</p></details>
+        <details><summary>Só toca rock?</summary><p>Sábado é dia de rock, mas a agenda também tem forró, sertanejo e noites anos 80. Use os filtros da agenda para achar o seu estilo.</p></details>
+      </div>
+    </section>
+
+    <!-- VISITE -->
+    <section class="section wrap" id="visite" aria-labelledby="visite-t">
+      <header class="sec-head reveal">
+        <p class="kicker"><span class="rune" aria-hidden="true">ᛗ</span> Visite</p>
+        <h2 id="visite-t">Tô aqui. E você?</h2>
+      </header>
+      <div class="visit reveal">
+        <div class="visit__info">
+          <div class="info">
+            <h3>Onde estamos</h3>
+            <p>Rua Elói Cândido de Melo, 344<br>Centro · Sarzedo-MG</p>
+            <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+El%C3%B3i+C%C3%A2ndido+de+Melo+344+Centro+Sarzedo+MG" target="_blank" rel="noopener noreferrer">Traçar rota →</a>
+          </div>
+          <div class="info">
+            <h3>Reservas</h3>
+            <p>WhatsApp<br><b>(31) 98243-6230</b></p>
+            <a class="link" data-wa="Olá! Quero reservar uma mesa no Tô Aqui Bar.">Chamar agora →</a>
+          </div>
+          <div class="info">
+            <h3>Horário</h3>
+            <p>Shows a partir das 20h<br>Funcionamento: consulte</p>
+            <a class="link" href="https://www.instagram.com/toaqui.bar/" target="_blank" rel="noopener noreferrer">@toaqui.bar →</a>
+          </div>
+        </div>
+        <div class="visit__map">
+          <iframe title="Mapa do Tô Aqui Bar" src="https://www.google.com/maps?q=Rua+El%C3%B3i+C%C3%A2ndido+de+Melo+344+Centro+Sarzedo+MG&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="brand"><img src="img/ig/logo.jpg" alt="" width="40" height="40"><span class="brand__name">Tô Aqui<small>Bar &amp; Conveniência</small></span></div>
+    <p>Rua Elói Cândido de Melo, 344 · Centro · Sarzedo-MG · (31) 98243-6230</p>
+    <p class="footer__small">Algumas fotos ilustrativas: Unsplash. Beba com moderação. Proibida a venda de bebidas alcoólicas para menores de 18 anos. © <span data-year></span> Tô Aqui Bar.</p>
+  </footer>
+
+  <!-- Detalhe do show -->
+  <dialog class="show" id="show" aria-labelledby="show-title">
+    <button class="show__close" type="button" id="show-close" aria-label="Fechar">×</button>
+    <div class="show__poster"><img id="show-poster" alt=""></div>
+    <div class="show__body">
+      <span class="badge" id="show-genre"></span>
+      <h3 id="show-title"></h3>
+      <p class="show__sub" id="show-sub"></p>
+      <ul class="show__facts" id="show-facts"></ul>
+      <p class="show__demo" id="show-demo" hidden>Data ilustrativa da prévia</p>
+      <div class="show__cta" id="show-cta"></div>
+    </div>
+  </dialog>
+
+  <div class="preview-tag" role="note">Prévia para aprovação · site em desenvolvimento</div>
+
+  <script type="module" src="script.js?v=3"></script>
+  <script type="module" src="scene.js?v=10"></script>
+</body>
+</html>
